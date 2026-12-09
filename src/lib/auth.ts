@@ -9,21 +9,26 @@ export type CurrentUser = {
   displayName: string | null;
 };
 
-/** The signed-in user, or null. Checked against Supabase, so it can be trusted. */
+/**
+ * The signed-in user, or null. The login token's signature is checked on our
+ * server with Supabase's public key (getClaims), so it can be trusted without
+ * an extra trip to Supabase on every page.
+ */
 export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
   const supabase = await createClient();
-  const { data } = await supabase.auth.getUser();
-  if (!data.user) return null;
+  const { data } = await supabase.auth.getClaims();
+  const claims = data?.claims;
+  if (!claims?.sub) return null;
 
   const { data: profile } = await supabase
     .from("profiles")
     .select("display_name")
-    .eq("id", data.user.id)
+    .eq("id", claims.sub)
     .maybeSingle();
 
   return {
-    id: data.user.id,
-    email: data.user.email ?? null,
+    id: claims.sub,
+    email: typeof claims.email === "string" ? claims.email : null,
     displayName: profile?.display_name ?? null,
   };
 });
