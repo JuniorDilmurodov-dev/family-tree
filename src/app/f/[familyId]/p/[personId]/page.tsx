@@ -1,0 +1,188 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { getLocale, getTranslations } from "next-intl/server";
+import { loadFamilyTree, photoUrls } from "@/lib/tree/data";
+import { age, birthOrderKey, displayName, formatDate, initials, lifeYears, type Person } from "@/lib/tree/person";
+import { ClaimButton } from "../../claim-button";
+
+export default async function PersonPage({ params }: PageProps<"/f/[familyId]/p/[personId]">) {
+  const { familyId, personId } = await params;
+  const data = await loadFamilyTree(familyId, `/f/${familyId}/p/${personId}`);
+  const person = data.byId.get(personId);
+  if (!person) notFound();
+
+  const t = await getTranslations("person");
+  const tr = await getTranslations("relation");
+  const locale = await getLocale();
+  const g = data.graph;
+
+  const byBirth = (ids: string[]) =>
+    ids
+      .map((id) => data.byId.get(id)!)
+      .filter(Boolean)
+      .sort((a, b) => birthOrderKey(a).localeCompare(birthOrderKey(b)));
+
+  const groups: { key: "parent" | "spouse" | "child" | "sibling"; people: Person[] }[] = [
+    { key: "parent", people: byBirth(g.parents(personId)) },
+    { key: "spouse", people: byBirth(g.spouses(personId)) },
+    { key: "child", people: byBirth(g.children(personId)) },
+    { key: "sibling", people: byBirth(g.siblings(personId)) },
+  ];
+  const relativeIds = groups.flatMap((x) => x.people.map((p) => p.id));
+  const [full, thumbs] = await Promise.all([
+    photoUrls(data, "full", [personId]),
+    photoUrls(data, "thumb", relativeIds),
+  ]);
+  const photo = full.get(personId);
+
+  const linkedMember = data.members.find((m) => m.person_id === personId);
+  const isMe = data.me.person_id === personId;
+  const canClaim = !data.me.person_id && !linkedMember;
+
+  const born = formatDate(person.birth_date, person.birth_date_precision, locale);
+  const died = person.is_deceased ? formatDate(person.death_date, person.death_date_precision, locale) : null;
+  const years = age(person);
+  const name = displayName(person);
+
+  const facts: [string, string][] = [];
+  if (born) facts.push([t("born"), person.birth_place ? `${born}, ${person.birth_place}` : born]);
+  else if (person.birth_place) facts.push([t("birthPlace"), person.birth_place]);
+  if (died) facts.push([t("died"), died]);
+  if (person.burial_place) facts.push([t("burialPlace"), person.burial_place]);
+  if (person.occupation) facts.push([t("occupation"), person.occupation]);
+  if (years !== null) facts.push([person.is_deceased ? t("ageAtDeath") : t("age"), String(years)]);
+
+  return (
+    <div className="flex min-h-full flex-col">
+      <header className="sticky top-0 z-10 mx-auto flex w-full max-w-xl items-center gap-2 bg-cream/95 px-2 pt-[max(0.5rem,env(safe-area-inset-top))] pb-2 backdrop-blur">
+        <Link
+          href={`/f/${familyId}/tree?focus=${personId}`}
+          className="flex min-h-12 items-center gap-2 rounded-full px-3 font-semibold text-leaf hover:bg-leaf-soft"
+        >
+          <span aria-hidden className="text-2xl">←</span> {t("backToTree")}
+        </Link>
+        <span className="flex-1" />
+        <Link
+          href={`/f/${familyId}/p/${personId}/edit`}
+          className="min-h-11 rounded-full bg-white px-5 leading-11 font-semibold text-leaf ring-1 ring-sand"
+        >
+          {t("edit")}
+        </Link>
+      </header>
+
+      <main className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-5 px-4 pt-2 pb-[max(2rem,env(safe-area-inset-bottom))]">
+        <section className="flex flex-col items-center gap-3 text-center">
+          {photo ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={photo}
+              alt={name}
+              className={`max-h-80 w-auto max-w-full rounded-3xl object-cover shadow-md ${person.is_deceased ? "grayscale-[40%]" : ""}`}
+            />
+          ) : (
+            <div className="grid size-32 place-items-center rounded-full bg-leaf-soft text-5xl font-bold text-leaf">
+              {initials(person)}
+            </div>
+          )}
+          <div>
+            <h1 className="text-3xl leading-tight font-bold">{name}</h1>
+            {person.patronymic && <p className="text-lg text-muted">{person.patronymic}</p>}
+            {person.nickname && <p className="text-lg text-muted">“{person.nickname}”</p>}
+            {lifeYears(person) && <p className="mt-1 text-lg text-muted tabular-nums">{lifeYears(person)}</p>}
+          </div>
+          {person.is_deceased && (
+            <p className="rounded-full bg-sand px-4 py-1.5 text-sm font-semibold text-muted">{t("inMemory")}</p>
+          )}
+          {isMe && <p className="rounded-full bg-leaf px-4 py-1.5 text-sm font-bold text-white">{t("thisIsYou")}</p>}
+          {linkedMember && !isMe && (
+            <p className="rounded-full bg-leaf-soft px-4 py-1.5 text-sm font-semibold text-leaf">
+              {t("inApp", { name: linkedMember.display_name ?? name })}
+            </p>
+          )}
+        </section>
+
+        {facts.length > 0 && (
+          <section className="card">
+            <dl className="flex flex-col gap-3">
+              {facts.map(([k, v]) => (
+                <div key={k} className="flex flex-col">
+                  <dt className="text-sm font-medium text-muted">{k}</dt>
+                  <dd className="text-lg">{v}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        )}
+
+        {person.bio && (
+          <section className="card">
+            <h2 className="mb-2 text-lg font-bold">{t("about")}</h2>
+            <p className="text-lg leading-relaxed whitespace-pre-line">{person.bio}</p>
+          </section>
+        )}
+
+        {!facts.length && !person.bio && (
+          <Link
+            href={`/f/${familyId}/p/${personId}/edit`}
+            className="rounded-3xl border-2 border-dashed border-sand p-5 text-center text-muted hover:border-leaf"
+          >
+            {t("emptyCard", { name: person.first_name })}
+          </Link>
+        )}
+
+        <section className="card flex flex-col gap-4">
+          <h2 className="text-lg font-bold">{t("relatives")}</h2>
+          {groups.every((x) => !x.people.length) && <p className="text-muted">{t("noRelatives")}</p>}
+          {groups
+            .filter((x) => x.people.length)
+            .map((x) => (
+              <div key={x.key} className="flex flex-col gap-2">
+                <h3 className="text-sm font-semibold text-muted">{tr(`${x.key}Plural`)}</h3>
+                <ul className="flex flex-col gap-2">
+                  {x.people.map((p) => (
+                    <li key={p.id}>
+                      <Link
+                        href={`/f/${familyId}/p/${p.id}`}
+                        className="flex min-h-14 items-center gap-3 rounded-2xl px-2 py-1 hover:bg-cream"
+                      >
+                        <span className="grid size-12 shrink-0 place-items-center overflow-hidden rounded-full bg-leaf-soft font-bold text-leaf">
+                          {thumbs.get(p.id) ? (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img src={thumbs.get(p.id)} alt="" className="size-full object-cover" />
+                          ) : (
+                            initials(p)
+                          )}
+                        </span>
+                        <span className="flex min-w-0 flex-1 flex-col">
+                          <span className="truncate text-lg font-semibold">{displayName(p)}</span>
+                          <span className="text-sm text-muted">
+                            {tr(`${x.key}.${p.gender ?? "unknown"}`)}
+                            {lifeYears(p) && ` · ${lifeYears(p)}`}
+                          </span>
+                        </span>
+                        <span aria-hidden className="text-muted">›</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          <Link href={`/f/${familyId}/p/${personId}/add`} className="btn-primary">
+            + {t("addRelative")}
+          </Link>
+        </section>
+
+        {canClaim && (
+          <section className="card flex flex-col gap-3 bg-leaf-soft">
+            <p className="text-lg">{t("isThisYou", { name: person.first_name })}</p>
+            <ClaimButton familyId={familyId} personId={personId} label={t("yesThisIsMe")} />
+          </section>
+        )}
+
+        <Link href={`/f/${familyId}/tree?root=${personId}`} className="btn-ghost">
+          {t("treeFromHere", { name: person.first_name })}
+        </Link>
+      </main>
+    </div>
+  );
+}
