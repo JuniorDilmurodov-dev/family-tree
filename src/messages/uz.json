@@ -69,9 +69,7 @@
     "resetHint": "Eski havola ishlamay qoladi.",
     "soonTitle": "Tez orada",
     "soonCalendar": "Lahzalar taqvimi",
-    "soonBirthdays": "Tugʻilgan kunlar",
-    "soonAskGrandpa": "Bobodan soʻra",
-    "soonMemorial": "Xotira sahifalari"
+    "soonAskGrandpa": "Bobodan soʻra"
   },
   "join": {
     "title": "Sizni taklif qilishmoqda",
@@ -313,5 +311,58 @@
     "openCardText": "Kunlar boʻyicha rasmlar va xotiralar",
     "titleLabel": "Sarlavha",
     "titlePlaceholder": "Masalan: buvinikida Navroʻz"
+  },
+  "upcoming": {
+    "title": "Yaqin kunlarda",
+    "empty": "Keyingi oyda tugʻilgan kun yoʻq. Daraxtda tugʻilgan sanalarni kiriting, shunda butun oila eslatma oladi.",
+    "today": "Bugun",
+    "tomorrow": "Ertaga",
+    "inDays": "{count} kundan keyin",
+    "turns": "{years} yoshga toʻladi",
+    "birthday": "Tugʻilgan kun",
+    "yearsSince": "Vafotiga {years} yil",
+    "remembrance": "Xotira kuni"
+  },
+  "memorial": {
+    "cardTitle": "Xotira",
+    "cardText": "{count} kishini eslaymiz",
+    "listText": "Oramizda yoʻq yaqinlarimiz. Sahifani oching, xotiralarni oʻqing va yozing.",
+    "listEmpty": "Hozircha hech kim yoʻq.",
+    "memoryCount": "{count, plural, =0 {Hali xotira yoʻq} other {# ta xotira}}",
+    "memoriesTitle": "Xotiralar",
+    "rememberedOn": "Har yili {date} kuni eslaymiz",
+    "rememberToday": "Bugun xotira kuni",
+    "memoriesEmpty": "Hali xotira yoʻq. Birinchi boʻlib yozing: {name} haqida bir voqea, aytgan gaplari yoki sizga oʻrgatgan narsalari.",
+    "addLabel": "{name} haqida xotirangizni yozing",
+    "placeholder": "Masalan: Bobom doim aytardilar…",
+    "save": "Xotirani saqlash",
+    "delete": "Oʻchirish",
+    "deleteYes": "Ha, oʻchirish",
+    "deleteNo": "Yoʻq",
+    "birthdayToday": "Bugun tugʻilgan kuni!",
+    "birthdayIn": "Tugʻilgan kuniga {count} kun qoldi"
+  },
+  "reminders": {
+    "title": "Eslatmalarni yoqing",
+    "text": "Tugʻilgan kunlar va xotira kunlarida shu telefonga xabar keladi.",
+    "turnOn": "Eslatmalarni yoqish",
+    "onTitle": "Eslatmalar yoqilgan",
+    "onText": "Tugʻilgan kun va xotira kunlarida ertalab soat 8 da shu telefonga xabar keladi.",
+    "justOn": "Tayyor! Sinov xabarini yubordik. Kelmasa, bir daqiqa kuting.",
+    "turnOff": "Bu telefonda oʻchirish",
+    "iphone": "iPhone’da: Safari’da «Ulashish» → «Bosh ekranga qoʻshish» ni bosing, soʻng ilovani bosh ekrandan oching va eslatmalarni shu yerda yoqing.",
+    "unsupported": "Bu brauzer eslatma koʻrsata olmaydi. Saytni Chrome yoki Safari’da oching.",
+    "blocked": "Xabarlar bloklangan. Telefon sozlamalarida shu sayt uchun bildirishnomalarga ruxsat bering.",
+    "error": "Yoqib boʻlmadi. Birozdan keyin yana urinib koʻring."
+  },
+  "push": {
+    "birthdayTitle": "🎂 Bugun {name}ning tugʻilgan kuni",
+    "birthdayBody": "{years, plural, =0 {Tabriklashni unutmang!} other {{first} bugun # yoshga toʻldi. Qoʻngʻiroq qilib tabriklang!}}",
+    "selfTitle": "🎉 Tugʻilgan kuningiz bilan, {first}!",
+    "selfBody": "Butun oilangiz sizni tabriklaydi va bugun siz haqingizda oʻylaydi. ❤️",
+    "memorialTitle": "🕯️ {name}ni eslaymiz",
+    "memorialBody": "{years, plural, =0 {Bugun xotira kuni.} other {Bugun vafotlariga # yil boʻldi.}} Ular haqida bir xotira yozing.",
+    "testTitle": "✅ Eslatmalar yoqildi",
+    "testBody": "Oila aʼzolarining tugʻilgan kunlari va xotira kunlarida xabar olasiz."
   }
 }

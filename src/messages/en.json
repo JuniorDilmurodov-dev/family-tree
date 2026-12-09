@@ -69,9 +69,7 @@
     "resetHint": "The old link will stop working.",
     "soonTitle": "Coming next",
     "soonCalendar": "Moments calendar",
-    "soonBirthdays": "Birthdays",
-    "soonAskGrandpa": "Ask Grandpa",
-    "soonMemorial": "Memorial pages"
+    "soonAskGrandpa": "Ask Grandpa"
   },
   "join": {
     "title": "You are invited",
@@ -313,5 +311,58 @@
     "openCardText": "Photos and memories by day",
     "titleLabel": "Title",
     "titlePlaceholder": "For example: Navruz at Grandma's"
+  },
+  "upcoming": {
+    "title": "Coming up",
+    "empty": "No birthdays in the next month. Add birth dates in the tree so the whole family gets reminded.",
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "inDays": "In {count, plural, one {# day} other {# days}}",
+    "turns": "Turns {years}",
+    "birthday": "Birthday",
+    "yearsSince": "{years, plural, one {# year} other {# years}} since passing",
+    "remembrance": "Remembrance day"
+  },
+  "memorial": {
+    "cardTitle": "In memory",
+    "cardText": "{count, plural, one {# person} other {# people}} we remember",
+    "listText": "Loved ones who are no longer with us. Open a page to read and share memories.",
+    "listEmpty": "No one yet.",
+    "memoryCount": "{count, plural, =0 {No memories yet} one {# memory} other {# memories}}",
+    "memoriesTitle": "Memories",
+    "rememberedOn": "Remembered every year on {date}",
+    "rememberToday": "Today is their day of remembrance",
+    "memoriesEmpty": "No memories yet. Be the first: a story about {name}, something they used to say, or what they taught you.",
+    "addLabel": "Share a memory of {name}",
+    "placeholder": "For example: Grandpa always used to say…",
+    "save": "Save memory",
+    "delete": "Delete",
+    "deleteYes": "Yes, delete",
+    "deleteNo": "No",
+    "birthdayToday": "Birthday today!",
+    "birthdayIn": "Birthday in {count, plural, one {# day} other {# days}}"
+  },
+  "reminders": {
+    "title": "Turn on reminders",
+    "text": "Get a message on this phone on family birthdays and remembrance days.",
+    "turnOn": "Turn on reminders",
+    "onTitle": "Reminders are on",
+    "onText": "On birthdays and remembrance days, this phone gets a message at 8 in the morning.",
+    "justOn": "Done! We sent a test message. If it hasn't arrived, wait a minute.",
+    "turnOff": "Turn off on this phone",
+    "iphone": "On iPhone: in Safari tap Share → Add to Home Screen, open the app from your home screen, and turn on reminders here.",
+    "unsupported": "This browser can't show reminders. Open the site in Chrome or Safari.",
+    "blocked": "Notifications are blocked. Allow them for this site in your phone settings.",
+    "error": "Could not turn on. Please try again a bit later."
+  },
+  "push": {
+    "birthdayTitle": "🎂 {name}'s birthday today",
+    "birthdayBody": "{years, plural, =0 {Don't forget to congratulate them!} other {{first} turns # today. Call and congratulate them!}}",
+    "selfTitle": "🎉 Happy birthday, {first}!",
+    "selfBody": "Your whole family is thinking of you today. ❤️",
+    "memorialTitle": "🕯️ Remembering {name}",
+    "memorialBody": "{years, plural, =0 {Today is their day of remembrance.} one {# year ago today they passed away.} other {# years ago today they passed away.}} Share a memory of them.",
+    "testTitle": "✅ Reminders are on",
+    "testBody": "You will get a message on family birthdays and remembrance days."
   }
 }
