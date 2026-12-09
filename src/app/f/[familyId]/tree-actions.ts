@@ -297,9 +297,19 @@ export async function deletePerson(familyId: string, personId: string): Promise<
     .eq("id", personId)
     .eq("family_id", familyId)
     .maybeSingle();
+  // Their recorded answers go with them: note the files to remove.
+  const { data: voices } = await supabase
+    .from("answers")
+    .select("media(storage_key), questions!inner(person_id)")
+    .eq("questions.person_id", personId)
+    .not("voice_media_id", "is", null);
   const { data: deleted, error } = await supabase.from("persons").delete().eq("id", personId).select("id");
   if (error || !deleted?.length) return { error: "cannotDelete" };
   if (before?.photo_media_id) await dropPhoto(supabase, before.photo_media_id);
+  const voiceKeys = (voices ?? [])
+    .map((v) => (v.media as unknown as { storage_key: string } | null)?.storage_key)
+    .filter((k): k is string => Boolean(k));
+  if (voiceKeys.length) await supabase.storage.from(PHOTO_BUCKET).remove(voiceKeys);
   revalidatePath(`/f/${familyId}`, "layout");
   redirect(`/f/${familyId}/tree`);
 }

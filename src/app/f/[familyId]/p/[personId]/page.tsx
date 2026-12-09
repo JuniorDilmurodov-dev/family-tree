@@ -6,21 +6,40 @@ import { nextOccurrence, todayInTashkent } from "@/lib/reminders";
 import { createClient } from "@/lib/supabase/server";
 import { loadFamilyTree, photoUrls } from "@/lib/tree/data";
 import { age, birthOrderKey, displayName, formatDate, initials, lifeYears, type Person } from "@/lib/tree/person";
+import { answered, openQuestions, QUESTION_COLUMNS, voiceUrls, type QuestionWithAnswer } from "@/lib/ask-data";
+import { questionText } from "@/lib/ask";
 import { ClaimButton } from "../../claim-button";
+import { StoryList } from "../../ask/story-list";
 import { addMemory } from "./memory-actions";
 import { MemoryDelete } from "./memory-delete";
 
 type Memory = { id: string; body: string; author: string | null; created_at: string };
 
-export default async function PersonPage({ params }: PageProps<"/f/[familyId]/p/[personId]">) {
+export default async function PersonPage({ params, searchParams }: PageProps<"/f/[familyId]/p/[personId]">) {
   const { familyId, personId } = await params;
-  const data = await loadFamilyTree(familyId, `/f/${familyId}/p/${personId}`);
+  const answeredNow = (await searchParams).answered === "1";
+  const supabase = await createClient();
+  const [data, { data: questionRows }] = await Promise.all([
+    loadFamilyTree(familyId, `/f/${familyId}/p/${personId}`),
+    supabase
+      .from("questions")
+      .select(QUESTION_COLUMNS)
+      .eq("family_id", familyId)
+      .eq("person_id", personId)
+      .is("skipped_at", null)
+      .order("created_at", { ascending: false }),
+  ]);
+  const questions = (questionRows ?? []) as unknown as QuestionWithAnswer[];
+  const stories = answered(questions);
+  const waiting = openQuestions(questions);
   const person = data.byId.get(personId);
   if (!person) notFound();
 
   const t = await getTranslations("person");
   const tm = await getTranslations("memorial");
   const tr = await getTranslations("relation");
+  const ta = await getTranslations("ask");
+  const bank = await getTranslations("askBank");
   const locale = await getLocale();
   const g = data.graph;
 
@@ -37,10 +56,10 @@ export default async function PersonPage({ params }: PageProps<"/f/[familyId]/p/
     { key: "sibling", people: byBirth(g.siblings(personId)) },
   ];
   const relativeIds = groups.flatMap((x) => x.people.map((p) => p.id));
-  const supabase = await createClient();
-  const [full, thumbs, { data: memoryRows }] = await Promise.all([
+  const [full, thumbs, voices, { data: memoryRows }] = await Promise.all([
     photoUrls(data, "full", [personId]),
     photoUrls(data, "thumb", relativeIds),
+    voiceUrls(stories),
     person.is_deceased
       ? supabase
           .from("memories")
@@ -51,6 +70,8 @@ export default async function PersonPage({ params }: PageProps<"/f/[familyId]/p/
   ]);
   const memories = (memoryRows ?? []) as Memory[];
   const authorName = (id: string | null) => data.members.find((m) => m.user_id === id)?.display_name ?? "…";
+  const memberName = (id: string | null) => data.members.find((m) => m.user_id === id)?.display_name ?? null;
+  const personUser = (pid: string) => data.members.find((m) => m.person_id === pid)?.user_id ?? null;
 
   // "Birthday in 5 days" / "Remembered every year on 12 March"
   const today = todayInTashkent();
@@ -152,6 +173,53 @@ export default async function PersonPage({ params }: PageProps<"/f/[familyId]/p/
           <section className="card">
             <h2 className="mb-2 text-lg font-bold">{t("about")}</h2>
             <p className="text-lg leading-relaxed whitespace-pre-line">{person.bio}</p>
+          </section>
+        )}
+
+        {(stories.length > 0 || waiting.length > 0 || !person.is_deceased) && (
+          <section id="story" className="card flex scroll-mt-20 flex-col gap-4">
+            <div className="flex items-start gap-3">
+              <span className="text-3xl" aria-hidden>🎙️</span>
+              <div className="flex flex-col">
+                <h2 className="text-xl font-bold">{ta("storyTitle")}</h2>
+                <p className="text-muted">
+                  {stories.length ? ta("storyCount", { count: stories.length }) : ta("storyEmpty", { name: person.first_name })}
+                </p>
+              </div>
+            </div>
+            {answeredNow && (
+              <p role="status" className="rounded-2xl bg-leaf-soft px-4 py-3 text-lg font-medium text-leaf">
+                ✅ {ta("savedThanks")}
+              </p>
+            )}
+            {waiting.slice(0, 3).map((q) => (
+              <Link
+                key={q.id}
+                href={`/f/${familyId}/ask/${q.id}`}
+                className="flex flex-col gap-2 rounded-2xl bg-leaf-soft p-4 ring-1 ring-leaf/20 hover:ring-leaf"
+              >
+                <span className="text-sm font-semibold text-leaf">
+                  {q.asked_by ? ta("askedBy", { name: memberName(q.asked_by) ?? "…" }) : ta("thisWeek")}
+                </span>
+                <span className="text-lg leading-snug font-bold">{questionText(q, bank)}</span>
+                <span className="font-semibold text-leaf">🎙️ {isMe ? ta("answerNow") : ta("answerTogether")} →</span>
+              </Link>
+            ))}
+            {stories.length > 0 && (
+              <StoryList
+                familyId={familyId}
+                items={stories}
+                urls={voices}
+                memberName={memberName}
+                personUser={personUser}
+                me={{ userId: data.user.id, isAdmin: data.isAdmin }}
+              />
+            )}
+            {!person.is_deceased && !isMe && (
+              <Link href={`/f/${familyId}/ask?person=${personId}#ask`} className="btn-secondary">
+                {ta("askPerson", { name: person.first_name })}
+              </Link>
+            )}
           </section>
         )}
 

@@ -20,6 +20,8 @@ Nobody can add themselves to a family directly: joining happens only through
 | `moment_photos` | Photos of a moment, in order (`media` rows, kind `photo`). |
 | `moment_people` | Who was there (persons from the tree). |
 | `memories` | Memories relatives write on the page of someone who passed away. The author edits; the author or an admin deletes. |
+| `questions` | Ask Grandpa: a question for one person. Either a bank question (`bank_id`, weekly, with `week` = its Monday) or one a relative wrote (`body`, `asked_by`). "Another question" sets `skipped_at`. |
+| `answers` | One per question: text and/or a voice note (`voice_media_id`, `media` kind `voice`). The recorder, the person asked or an admin can delete it (its voice `media` row goes with it). |
 | `push_subscriptions` | One row per phone/computer that turned reminders on. Belongs to a user, not a family (one phone gets the reminders of all the user's families), so RLS is "own rows only" instead of family membership. |
 
 ## Functions the app calls
@@ -38,6 +40,9 @@ Nobody can add themselves to a family directly: joining happens only through
 | `push_public_key()` | anyone | The public push (VAPID) key browsers need to subscribe. |
 | `request_push_setup()` | signed in | Before the very first reminder run there are no push keys: asks the app to make them. |
 | `reminder_job(key)`, `save_vapid_keys(key, …)`, `drop_push_subscriptions(key, …)` | the reminder job | Work only with the one-time key the database just sent to `/api/reminders`. |
+| `ensure_weekly_questions(family)` | member | Gives this week's question to every older relative who has none open (the hourly job does it too). |
+| `skip_question(question)` | member | Puts an unanswered weekly question aside and returns the next bank question. |
+| `question_job(key)` | the reminder job | Ask Grandpa pushes due now (same one-time key as `reminder_job`). |
 | `drop_unused_photo(media)` | member | Deletes a photo's `media` row once no person uses it; returns the storage key so the app deletes the files. |
 
 ## Rules the database enforces
@@ -47,11 +52,24 @@ Nobody can add themselves to a family directly: joining happens only through
 
 ## Photos
 
-For now photos are in **Supabase Storage**, private bucket `family-media` (max 600 KB per file, WebP or JPEG).
+For now photos are in **Supabase Storage**, private bucket `family-media` (max 1 MB per file; WebP or JPEG photos, and WebM/Ogg/MP4 voice notes).
 Paths are `<family_id>/<uuid>.webp` plus a `<uuid>_t.webp` thumbnail (200 px square) for the tree.
 Only members of that family can read, upload or delete there. The browser shrinks every photo first
 (longest side 1000 px, about 100-300 KB), so the free 1 GB lasts for thousands of photos.
-Pages show photos through short-lived signed links. Voice and video can move to Cloudflare R2 later.
+Pages show photos through short-lived signed links. Video can move to Cloudflare R2 later.
+
+## Ask Grandpa (voice answers)
+
+- Older relatives = alive and 50 or older, or already a grandparent in the tree (`private.is_elder`).
+  Each gets the next unused question of the 52-question bank (`private.bank_size()`; the words are
+  `askBank` in the messages files) when they have no open weekly question. Unanswered questions are not
+  piled up: a new one comes only after the last one is answered or skipped.
+- Voice notes are recorded in the browser as Opus at 12 kbit/s mono (about 90 KB a minute; Safari on older
+  iPhones records AAC in MP4), at most 5 minutes or 950 KB, and uploaded to `<family_id>/voice/<uuid>.webm`.
+- Pushes (sent by the hourly reminder job, and right after a new answer or question): Monday (or the
+  first hour after 10:00 Tashkent) the open weekly question, to the person themselves and, as one message
+  per family, to everyone else; "X asked you" to the person asked; "X answered" to the rest of the family.
+  `private.question_pushes` keeps each one to once.
 
 ## Reminders (birthdays and remembrance days)
 
@@ -70,6 +88,5 @@ Pages show photos through short-lived signed links. Voice and video can move to 
 
 All of these hang off `family_id` with the same "members only" policies.
 
-- `questions`, `answers`: Ask Grandpa. A weekly question, answered by text or voice (`media` kind `voice`, Opus).
 - `events` (+ `event_rsvps`): event planner.
 - `time_capsules`: content with an `opens_at` date; hidden by policy until then.

@@ -19,7 +19,7 @@ Works on phones and installs like an app. Uzbek, Russian and English.
 ## Stack
 
 Next.js 16 (App Router) · Tailwind CSS 4 · next-intl · Supabase (Postgres, Auth, RLS) · Vercel.
-Photos and voice notes will go to Cloudflare R2; the database stores only their keys.
+Photos and voice notes are in a private Supabase Storage bucket; the database stores only their keys.
 
 ## Code map
 
