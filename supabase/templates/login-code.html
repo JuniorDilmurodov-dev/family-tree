@@ -1,0 +1,13 @@
+<div style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;max-width:440px;margin:0 auto;padding:24px;color:#2b2620">
+  <h2 style="color:#2f6b4f;margin:0 0 16px">🌳 Oila daraxti · Семейное древо · Family Tree</h2>
+  <p style="margin:0 0 8px">Kirish kodi · Код для входа · Your sign-in code:</p>
+  <p style="font-size:36px;font-weight:700;letter-spacing:8px;margin:8px 0 24px;color:#2f6b4f">{{ .Token }}</p>
+  <p style="margin:0 0 16px">Yoki tugmani bosing · Или нажмите кнопку · Or tap the button:</p>
+  <p style="margin:0 0 24px">
+    <a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email"
+       style="display:inline-block;background:#2f6b4f;color:#fff;text-decoration:none;padding:14px 24px;border-radius:14px;font-weight:600">
+      Kirish · Войти · Sign in
+    </a>
+  </p>
+  <p style="color:#6f655a;font-size:13px;margin:0">Agar siz soʻramagan boʻlsangiz, bu xatga eʼtibor bermang. · Если вы не запрашивали вход, просто проигнорируйте письмо. · If you did not ask for this, ignore this email.</p>
+</div>
