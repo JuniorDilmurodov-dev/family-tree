@@ -27,6 +27,9 @@ type Props = {
   today: string;
   backHref: string;
   moment?: { id: string; title: string; note: string; personIds: string[]; photos: { mediaId: string; thumb: string | null }[] };
+  /** Opened from a gathering: its name and who said they would come. */
+  initialTitle?: string;
+  initialPeople?: string[];
 };
 
 /** Run `fn` on every item, at most `limit` at a time (phones choke on 10 big photos at once). */
@@ -39,7 +42,7 @@ async function eachLimited<T>(items: T[], limit: number, fn: (item: T) => Promis
   );
 }
 
-export function MomentEditor({ familyId, people, day: initialDay, dayFixed, today, backHref, moment }: Props) {
+export function MomentEditor({ familyId, people, day: initialDay, dayFixed, today, backHref, moment, initialTitle, initialPeople }: Props) {
   const t = useTranslations("moments");
   const te = useTranslations("errors");
   const [items, setItems] = useState<Item[]>(
@@ -49,9 +52,9 @@ export function MomentEditor({ familyId, people, day: initialDay, dayFixed, toda
   const [day, setDay] = useState(initialDay);
   const [dayFromPhoto, setDayFromPhoto] = useState(false);
   const dayTouched = useRef(Boolean(dayFixed || moment));
-  const [title, setTitle] = useState(moment?.title ?? "");
+  const [title, setTitle] = useState(moment?.title ?? initialTitle ?? "");
   const [note, setNote] = useState(moment?.note ?? "");
-  const [tagged, setTagged] = useState<Set<string>>(() => new Set(moment?.personIds ?? []));
+  const [tagged, setTagged] = useState<Set<string>>(() => new Set(moment?.personIds ?? initialPeople ?? []));
   const [query, setQuery] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();

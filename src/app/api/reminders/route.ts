@@ -1,5 +1,6 @@
-// Sends birthday and remembrance-day reminders, and "Ask Grandpa" questions
-// and answers, as web push notifications.
+// Sends birthday and remembrance-day reminders, "Ask Grandpa" questions and
+// answers, gatherings, "On this day" and opened time capsules as web push
+// notifications.
 //
 // Nobody calls this by hand: every hour the database (pg_cron) posts a fresh
 // one-time key here. With that key we ask the database what is due and who
@@ -11,6 +12,7 @@ import * as webpush from "web-push";
 import type { WebPushError } from "web-push";
 import { isLocale, type Locale } from "@/i18n/config";
 import { questionText } from "@/lib/ask";
+import { dayShort, dayTitle } from "@/lib/moments";
 import { supabaseKey, supabaseUrl } from "@/lib/env";
 import en from "@/messages/en.json";
 import ru from "@/messages/ru.json";
@@ -39,6 +41,21 @@ type QuestionItem = {
   name: string;
   bank_id: number | null;
   body: string | null;
+  actor_name: string | null;
+  recipients: Recipient[];
+};
+
+type FamilyItem = {
+  kind: "event_new" | "event_tomorrow" | "event_photos" | "onthisday" | "capsule_open";
+  family_id: string;
+  family_name: string;
+  id: string;
+  title: string | null;
+  day: string;
+  time: string | null;
+  place: string | null;
+  years: number | null;
+  people: number | null;
   actor_name: string | null;
   recipients: Recipient[];
 };
@@ -120,20 +137,74 @@ function questionPayloads(items: QuestionItem[]) {
   return out;
 }
 
+/** Gatherings, On this day and time capsules. */
+function familyPayload(item: FamilyItem, r: Recipient): Payload {
+  const t = tr(r.locale);
+  const locale = isLocale(r.locale) ? r.locale : "uz";
+  const base = `/f/${item.family_id}`;
+  const title = item.title ?? "";
+  const when = [dayTitle(item.day, locale), item.time, item.place].filter(Boolean).join(" · ");
+  switch (item.kind) {
+    case "event_new":
+      return {
+        title: t("eventNewTitle", { title }),
+        body: t("eventNewBody", { when, name: item.actor_name ?? "…" }),
+        url: `${base}/events/${item.id}`,
+        tag: `event-${item.id}`,
+      };
+    case "event_tomorrow":
+      return { title: t("eventTomorrowTitle", { title }), body: when, url: `${base}/events/${item.id}`, tag: `event-${item.id}` };
+    case "event_photos":
+      return {
+        title: t("eventPhotosTitle", { title }),
+        body: t("eventPhotosBody"),
+        url: `${base}/moments/new?date=${item.day}&event=${item.id}`,
+        tag: `event-${item.id}`,
+      };
+    case "onthisday":
+      return {
+        title: t("onThisDayTitle", { years: item.years ?? 1 }),
+        body: [item.title, (item.people ?? 0) > 1 ? t("onThisDayPeople", { count: item.people ?? 0 }) : null]
+          .filter(Boolean)
+          .join(" · ") || t("onThisDayBody"),
+        url: `${base}/moments/${item.day}`,
+        tag: `otd-${item.family_id}`,
+      };
+    case "capsule_open":
+      return r.is_self
+        ? {
+            title: t("capsuleSelfTitle"),
+            body: t("capsuleSelfBody", { date: dayShort(item.day, locale) }),
+            url: `${base}/capsules/${item.id}`,
+            tag: `capsule-${item.id}`,
+          }
+        : {
+            title: t("capsuleTitle"),
+            body: t("capsuleBody", { name: item.actor_name ?? "…", years: item.years ?? 0 }),
+            url: `${base}/capsules/${item.id}`,
+            tag: `capsule-${item.id}`,
+          };
+  }
+}
+
 export async function POST(request: Request) {
   const { token } = (await request.json().catch(() => ({}))) as { token?: unknown };
   if (typeof token !== "string" || token.length < 32) return new Response("no", { status: 401 });
 
   const supabase = createClient(supabaseUrl, supabaseKey, { auth: { persistSession: false } });
-  const [{ data, error }, { data: qData, error: qError }] = await Promise.all([
+  const [{ data, error }, { data: qData, error: qError }, { data: fData, error: fError }] = await Promise.all([
     supabase.rpc("reminder_job", { tok: token }),
     supabase.rpc("question_job", { tok: token }),
+    supabase.rpc("family_job", { tok: token }),
   ]);
   if (error || !data) return new Response("no", { status: 401 });
   const job = data as Job;
   // Before the Ask Grandpa migration this function does not exist yet: just skip it.
   if (qError) console.error("question_job", qError.message);
   const questionItems = ((qData as { items?: QuestionItem[] } | null)?.items ?? []) as QuestionItem[];
+  // Same for step 6 (gatherings, On this day, time capsules).
+  if (fError) console.error("family_job", fError.message);
+  const familyItems = ((fData as { items?: FamilyItem[] } | null)?.items ?? []) as FamilyItem[];
 
   // The very first run makes the push keys and keeps them in the database.
   let publicKey = job.vapid_public;
@@ -159,6 +230,9 @@ export async function POST(request: Request) {
     for (const r of item.recipients) sends.push({ r, p: payloadFor(item, r) });
   }
   sends.push(...questionPayloads(questionItems));
+  for (const item of familyItems) {
+    for (const r of item.recipients) sends.push({ r, p: familyPayload(item, r) });
+  }
 
   const gone: string[] = [];
   let sent = 0;

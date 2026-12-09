@@ -22,6 +22,9 @@ Nobody can add themselves to a family directly: joining happens only through
 | `memories` | Memories relatives write on the page of someone who passed away. The author edits; the author or an admin deletes. |
 | `questions` | Ask Grandpa: a question for one person. Either a bank question (`bank_id`, weekly, with `week` = its Monday) or one a relative wrote (`body`, `asked_by`). "Another question" sets `skipped_at`. |
 | `answers` | One per question: text and/or a voice note (`voice_media_id`, `media` kind `voice`). The recorder, the person asked or an admin can delete it (its voice `media` row goes with it). |
+| `life_events` (+ `life_event_people`) | Family history: weddings, moves, studies, graduations, work, army, other, with who and when (`precision` `day` or `year`). The author or an admin deletes. |
+| `events` (+ `event_rsvps`) | Gatherings: name, day, optional time, place and note. Each account answers "I'll come" / "Can't come". Photos from that day are ordinary `moments`, so they land in the calendar by themselves. |
+| `time_capsules` (+ `capsule_recipients`) | A message, photo and/or voice note that opens on `opens_on` (Tashkent date) for chosen persons or the whole family. Until then only the author can read the row and its files (`<family_id>/capsule/<capsule_id>/…`, own storage policy). Who it is for and when it opens are visible to all members. |
 | `push_subscriptions` | One row per phone/computer that turned reminders on. Belongs to a user, not a family (one phone gets the reminders of all the user's families), so RLS is "own rows only" instead of family membership. |
 
 ## Functions the app calls
@@ -43,6 +46,10 @@ Nobody can add themselves to a family directly: joining happens only through
 | `ensure_weekly_questions(family)` | member | Gives this week's question to every older relative who has none open (the hourly job does it too). |
 | `skip_question(question)` | member | Puts an unanswered weekly question aside and returns the next bank question. |
 | `question_job(key)` | the reminder job | Ask Grandpa pushes due now (same one-time key as `reminder_job`). |
+| `on_this_day(family)` | member | Moments and day-precise life events from today's date in earlier years. |
+| `family_capsules(family)` | member | Every capsule without its contents: when it opens, for whom, from whom, and whether you may read it. |
+| `delete_capsule(capsule)` | author/admin | Deletes a capsule and returns its file keys. |
+| `family_job(key)` | the reminder job | Gathering, On this day and time capsule pushes due now. |
 | `drop_unused_photo(media)` | member | Deletes a photo's `media` row once no person uses it; returns the storage key so the app deletes the files. |
 
 ## Rules the database enforces
@@ -84,9 +91,12 @@ Pages show photos through short-lived signed links. Video can move to Cloudflare
   address. Schema `private` is not exposed through the API. Nothing has to be set in Vercel.
 - To point a database at another address: `update private.push_config set app_url = 'https://…';`
 
-## Planned tables (later steps)
+## Family history, On this day, gatherings, time capsules (pushes)
 
-All of these hang off `family_id` with the same "members only" policies.
+Sent by the hourly reminder job (`family_job`), 08:00-21:59 Tashkent, each once (`private.family_pushes`):
 
-- `events` (+ `event_rsvps`): event planner.
-- `time_capsules`: content with an `opens_at` date; hidden by policy until then.
+- A new gathering: right away (insert trigger), to everyone but its planner.
+- The day before, from 18:00: "Tomorrow: …", to everyone who did not say "can't come" (skipped when it was planned less than 12 hours ago).
+- The evening of the day, from 19:00: "Add today's photos", opening the moment form with the gathering's name and the people who said they would come.
+- On this day, from 09:00: one push per family when there are moments on today's date in earlier years (the one with the most people).
+- A time capsule opens, from 09:00 on its day (or later that week if missed): to its people (or the whole family) and its author.
