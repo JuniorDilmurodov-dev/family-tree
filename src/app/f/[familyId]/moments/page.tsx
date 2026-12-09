@@ -5,7 +5,6 @@ import { requireUser } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { signKeys, thumbKey } from "@/lib/moments-data";
 import { addMonths, daysInMonth, monthShort, monthTitle, MONTH_RE, today as todayIn, weekdayMon, weekdayNames } from "@/lib/moments";
-import { PickPhotosButton } from "./pick-photos-button";
 
 type MonthRow = {
   happened_on: string;
@@ -86,9 +85,9 @@ export default async function MomentsPage({ params, searchParams }: PageProps<"/
       <main className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-5 px-4 pt-1 pb-[max(2rem,env(safe-area-inset-bottom))]">
         <h1 className="text-2xl font-bold">{t("title")}</h1>
 
-        <PickPhotosButton href={`${base}/new`} className="btn-primary min-h-16 text-xl">
-          <span aria-hidden className="text-2xl">📷</span> {t("add")}
-        </PickPhotosButton>
+        <Link href={`${base}/new`} className="btn-primary min-h-16 text-xl">
+          + {t("add")}
+        </Link>
 
         <section className="card p-3">
           <div className="mb-2 flex items-center justify-between gap-1">
@@ -191,10 +190,6 @@ export default async function MomentsPage({ params, searchParams }: PageProps<"/
         ) : (
           <p className="card text-center text-lg text-muted">{t("emptyHint")}</p>
         )}
-
-        <Link href={`${base}/new`} className="btn-ghost">
-          ✏️ {t("addWithoutPhotos")}
-        </Link>
       </main>
     </div>
   );
