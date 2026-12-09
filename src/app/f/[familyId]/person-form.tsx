@@ -41,6 +41,8 @@ export function PersonForm({ familyId, person, photoUrl, hidden, defaults, compa
   const [pending, startTransition] = useTransition();
   const [deceased, setDeceased] = useState(person?.is_deceased ?? false);
   const [gender, setGender] = useState<string>(person?.gender ?? defaults?.gender ?? "");
+  // "Add father" already says it is a man: don't ask again.
+  const genderKnown = !person && Boolean(defaults?.gender);
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(photoUrl ?? null);
   const [removePhoto, setRemovePhoto] = useState(false);
@@ -177,29 +179,33 @@ export function PersonForm({ familyId, person, photoUrl, hidden, defaults, compa
       </div>
 
       {/* Gender */}
-      <fieldset>
-        <legend className="mb-2 font-medium">{t("gender")}</legend>
-        <div className="grid grid-cols-2 gap-3">
-          {(["male", "female"] as const).map((g) => (
-            <label
-              key={g}
-              className={`flex min-h-14 cursor-pointer items-center justify-center gap-2 rounded-2xl border-2 text-lg font-semibold ${
-                gender === g ? "border-leaf bg-leaf-soft text-leaf" : "border-sand bg-white"
-              }`}
-            >
-              <input
-                type="radio"
-                name="gender"
-                value={g}
-                checked={gender === g}
-                onChange={() => setGender(g)}
-                className="sr-only"
-              />
-              {t(g)}
-            </label>
-          ))}
-        </div>
-      </fieldset>
+      {genderKnown ? (
+        <input type="hidden" name="gender" value={gender} />
+      ) : (
+        <fieldset>
+          <legend className="mb-2 font-medium">{t("gender")}</legend>
+          <div className="grid grid-cols-2 gap-3">
+            {(["male", "female"] as const).map((g) => (
+              <label
+                key={g}
+                className={`flex min-h-14 cursor-pointer items-center justify-center gap-2 rounded-2xl border-2 text-lg font-semibold ${
+                  gender === g ? "border-leaf bg-leaf-soft text-leaf" : "border-sand bg-white"
+                }`}
+              >
+                <input
+                  type="radio"
+                  name="gender"
+                  value={g}
+                  checked={gender === g}
+                  onChange={() => setGender(g)}
+                  className="sr-only"
+                />
+                {t(g)}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      )}
 
       <Field label={t("firstName")}>
         <input
