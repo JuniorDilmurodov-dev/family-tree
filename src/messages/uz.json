@@ -265,7 +265,7 @@
     "cannotDelete": "Faqat uni qoʻshgan odam yoki oila admini oʻchira oladi.",
     "alreadyClaimed": "Boshqa qarindosh bu oʻzi ekanini belgilagan.",
     "cannotEdit": "Bu lahzani faqat uni qoʻshgan odam yoki oila admini oʻzgartira oladi.",
-    "momentEmpty": "Avval rasm qoʻshing yoki bir-ikki soʻz yozing."
+    "momentEmpty": "Avval rasm, sarlavha yoki tavsif qoʻshing."
   },
   "moments": {
     "title": "Oilaviy lahzalar",
@@ -299,9 +299,9 @@
     "searchPeople": "Odamni topish",
     "me": "men",
     "noPeopleYet": "Avval oila daraxtiga odamlarni qoʻshing, keyin kimlar boʻlganini belgilash mumkin.",
-    "note": "Bir-ikki soʻz",
+    "note": "Tavsif",
     "optional": "shart emas",
-    "notePlaceholder": "Masalan: buvinikida Navroʻz",
+    "notePlaceholder": "Nima boʻldi? Kim ovqat qildi, nimalar haqida gaplashdingiz, hammani nima kuldirdi…",
     "save": "Saqlash",
     "uploading": "Rasmlar yuklanmoqda…",
     "someFailed": "Baʼzi rasmlar yuklanmadi. Ular qoʻshilmaydi.",
@@ -311,6 +311,8 @@
     "deleteYes": "Ha, oʻchirish",
     "deleteNo": "Yoʻq, qolsin",
     "openCard": "Oilaviy lahzalar",
-    "openCardText": "Kunlar boʻyicha rasmlar va xotiralar"
+    "openCardText": "Kunlar boʻyicha rasmlar va xotiralar",
+    "titleLabel": "Sarlavha",
+    "titlePlaceholder": "Masalan: buvinikida Navroʻz"
   }
 }

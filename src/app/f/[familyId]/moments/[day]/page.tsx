@@ -10,6 +10,7 @@ import { Gallery } from "./gallery";
 
 type Row = {
   id: string;
+  title: string | null;
   note: string | null;
   created_by: string | null;
   moment_photos: { position: number; media: { id: string; storage_key: string; width: number | null; height: number | null } | null }[];
@@ -27,7 +28,7 @@ export default async function MomentDayPage({ params }: PageProps<"/f/[familyId]
     supabase
       .from("moments")
       .select(
-        "id, note, created_by, moment_photos(position, media(id, storage_key, width, height)), moment_people(persons(id, first_name, last_name))",
+        "id, title, note, created_by, moment_photos(position, media(id, storage_key, width, height)), moment_people(persons(id, first_name, last_name))",
       )
       .eq("family_id", familyId)
       .eq("happened_on", day)
@@ -96,6 +97,7 @@ export default async function MomentDayPage({ params }: PageProps<"/f/[familyId]
           const canEdit = isAdmin || m.created_by === user.id;
           return (
             <article key={m.id} className="card flex flex-col gap-4 p-3">
+              {m.title && <h2 className="px-2 pt-1 text-xl font-bold">{m.title}</h2>}
               {photos.length > 0 && <Gallery photos={photos} closeLabel={t("close")} />}
               {m.note && <p className="px-2 text-lg whitespace-pre-line">{m.note}</p>}
               {people.length > 0 && (
@@ -122,9 +124,17 @@ export default async function MomentDayPage({ params }: PageProps<"/f/[familyId]
         })}
 
         {day <= today && (
-          <PickPhotosButton href={`${base}/new?date=${day}`} className="btn-secondary">
-            📷 {t("addThisDay")}
-          </PickPhotosButton>
+          <>
+            <PickPhotosButton
+              href={`${base}/new?date=${day}`}
+              className={moments.length ? "btn-secondary" : "btn-primary"}
+            >
+              📷 {t("addThisDay")}
+            </PickPhotosButton>
+            <Link href={`${base}/new?date=${day}`} className="btn-ghost -mt-3">
+              ✏️ {t("addWithoutPhotos")}
+            </Link>
+          </>
         )}
 
         {(prev || next) && (

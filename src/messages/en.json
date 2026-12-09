@@ -265,7 +265,7 @@
     "cannotDelete": "Only the person who added them or a family admin can remove them.",
     "alreadyClaimed": "Another relative already said this is them.",
     "cannotEdit": "Only the person who added this moment or a family admin can change it.",
-    "momentEmpty": "Add a photo or write a few words first."
+    "momentEmpty": "Add a photo, a title or a description first."
   },
   "moments": {
     "title": "Family moments",
@@ -299,9 +299,9 @@
     "searchPeople": "Find a person",
     "me": "me",
     "noPeopleYet": "Add people to the family tree first, then you can mark who was there.",
-    "note": "A few words",
+    "note": "Description",
     "optional": "optional",
-    "notePlaceholder": "For example: Navruz at Grandma's house",
+    "notePlaceholder": "What happened? Who cooked, what you talked about, what made everyone laugh…",
     "save": "Save",
     "uploading": "Uploading photos…",
     "someFailed": "Some photos did not upload. They will be left out.",
@@ -311,6 +311,8 @@
     "deleteYes": "Yes, delete",
     "deleteNo": "No, keep it",
     "openCard": "Family moments",
-    "openCardText": "Photos and memories by day"
+    "openCardText": "Photos and memories by day",
+    "titleLabel": "Title",
+    "titlePlaceholder": "For example: Navruz at Grandma's"
   }
 }

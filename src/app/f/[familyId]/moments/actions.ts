@@ -13,6 +13,7 @@ export type MomentInput = {
   familyId: string;
   momentId?: string;
   day: string;
+  title: string;
   note: string;
   personIds: string[];
   newPhotos: NewPhoto[];
@@ -35,6 +36,7 @@ export async function saveMoment(input: MomentInput): Promise<{ error: string } 
   if (!(await getCurrentUser())) return { error: "failed" };
 
   const note = String(input.note ?? "").trim().slice(0, 2000) || null;
+  const title = String(input.title ?? "").trim().slice(0, 120) || null;
   const personIds = [...new Set((input.personIds ?? []).filter(isUuid))].slice(0, 200);
   const removed = (input.removedMediaIds ?? []).filter(isUuid);
   const photos = (input.newPhotos ?? [])
@@ -49,7 +51,7 @@ export async function saveMoment(input: MomentInput): Promise<{ error: string } 
   if (id) {
     const { data: updated, error } = await supabase
       .from("moments")
-      .update({ happened_on: day, note })
+      .update({ happened_on: day, title, note })
       .eq("id", id)
       .eq("family_id", familyId)
       .select("id, moment_photos(position)");
@@ -57,10 +59,10 @@ export async function saveMoment(input: MomentInput): Promise<{ error: string } 
     const positions = (updated[0].moment_photos as { position: number }[]).map((p) => p.position);
     firstPosition = positions.length ? Math.max(...positions) + 1 : 0;
   } else {
-    if (!photos.length && !note) return { error: "momentEmpty" };
+    if (!photos.length && !note && !title) return { error: "momentEmpty" };
     const { data: created, error } = await supabase
       .from("moments")
-      .insert({ family_id: familyId, happened_on: day, note })
+      .insert({ family_id: familyId, happened_on: day, title, note })
       .select("id")
       .single();
     if (error || !created) return { error: "failed" };

@@ -8,6 +8,7 @@ import { MomentEditor } from "../../moment-editor";
 type Row = {
   id: string;
   happened_on: string;
+  title: string | null;
   note: string | null;
   created_by: string | null;
   moment_photos: { media: { id: string; storage_key: string } | null }[];
@@ -22,7 +23,7 @@ export default async function EditMomentPage({ params }: PageProps<"/f/[familyId
     loadFamilyTree(familyId, `/f/${familyId}/moments/edit/${momentId}`),
     supabase
       .from("moments")
-      .select("id, happened_on, note, created_by, moment_photos(media(id, storage_key)), moment_people(person_id)")
+      .select("id, happened_on, title, note, created_by, moment_photos(media(id, storage_key)), moment_people(person_id)")
       .eq("id", momentId)
       .eq("family_id", familyId)
       .order("position", { referencedTable: "moment_photos" })
@@ -49,6 +50,7 @@ export default async function EditMomentPage({ params }: PageProps<"/f/[familyId
       backHref={`${base}/${moment.happened_on}`}
       moment={{
         id: moment.id,
+        title: moment.title ?? "",
         note: moment.note ?? "",
         personIds: moment.moment_people.map((p) => p.person_id),
         photos: media.map((m) => ({ mediaId: m.id, thumb: photoThumbs.get(thumbKey(m.storage_key)) ?? null })),

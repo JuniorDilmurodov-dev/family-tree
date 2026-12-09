@@ -16,7 +16,7 @@ Nobody can add themselves to a family directly: joining happens only through
 | `persons` | People in the tree, living or deceased, with or without an account. Dates have a precision (`day`/`month`/`year`) because for older relatives often only the year is known. |
 | `relationships` | `parent` (a is parent of b) and `spouse` (a and b married). Enough to draw any tree. Composite foreign keys keep both people in the same family. |
 | `media` | Photos, voice, video. Only the storage key and size/dimensions live in the database. |
-| `moments` | Calendar entries: a day (`happened_on`), an optional note, who added it. Only the author or an admin can change it. |
+| `moments` | Calendar entries: a day (`happened_on`), an optional title and description (`note`), who added it. Only the author or an admin can change it. |
 | `moment_photos` | Photos of a moment, in order (`media` rows, kind `photo`). |
 | `moment_people` | Who was there (persons from the tree). |
 
