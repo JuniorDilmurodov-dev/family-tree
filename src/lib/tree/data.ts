@@ -18,26 +18,24 @@ export type Member = {
  * strangers get a 404 because row-level security returns nothing.
  */
 export async function loadFamilyTree(familyId: string, here: string) {
-  const user = await requireUser(here);
   const supabase = await createClient();
 
-  const { data: family } = await supabase
-    .from("families")
-    .select("id, name")
-    .eq("id", familyId)
-    .maybeSingle();
+  // Everything at once: row-level security already hides other families, and
+  // requireUser still redirects visitors who are not signed in.
+  const [user, { data: family }, { data: persons }, { data: relRows }, { data: memberRows }, { data: media }] =
+    await Promise.all([
+      requireUser(here),
+      supabase.from("families").select("id, name").eq("id", familyId).maybeSingle(),
+      supabase.from("persons").select(PERSON_COLUMNS).eq("family_id", familyId).order("birth_date", { nullsFirst: false }),
+      supabase.from("relationships").select("id, kind, person_a, person_b, end_date").eq("family_id", familyId),
+      supabase
+        .from("family_members")
+        .select("user_id, role, person_id, profiles(display_name)")
+        .eq("family_id", familyId)
+        .order("joined_at"),
+      supabase.from("media").select("id, storage_key").eq("family_id", familyId).eq("kind", "photo"),
+    ]);
   if (!family) notFound();
-
-  const [{ data: persons }, { data: relRows }, { data: memberRows }, { data: media }] = await Promise.all([
-    supabase.from("persons").select(PERSON_COLUMNS).eq("family_id", familyId).order("birth_date", { nullsFirst: false }),
-    supabase.from("relationships").select("id, kind, person_a, person_b, end_date").eq("family_id", familyId),
-    supabase
-      .from("family_members")
-      .select("user_id, role, person_id, profiles(display_name)")
-      .eq("family_id", familyId)
-      .order("joined_at"),
-    supabase.from("media").select("id, storage_key").eq("family_id", familyId).eq("kind", "photo"),
-  ]);
 
   const people = (persons ?? []) as Person[];
   const rels: Rel[] = (relRows ?? []).map((r) => ({
@@ -53,7 +51,8 @@ export async function loadFamilyTree(familyId: string, here: string) {
     person_id: m.person_id,
     display_name: (m.profiles as unknown as { display_name: string | null } | null)?.display_name ?? null,
   }));
-  const me = members.find((m) => m.user_id === user.id)!;
+  const me = members.find((m) => m.user_id === user.id);
+  if (!me) notFound();
   const photoKeys = new Map((media ?? []).map((m) => [m.id as string, m.storage_key as string]));
 
   return {

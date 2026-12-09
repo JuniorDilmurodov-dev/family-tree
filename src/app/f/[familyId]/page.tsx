@@ -15,18 +15,12 @@ type Member = {
 
 export default async function FamilyPage({ params }: PageProps<"/f/[familyId]">) {
   const { familyId } = await params;
-  const user = await requireUser(`/f/${familyId}`);
   const supabase = await createClient();
 
-  // RLS returns nothing unless the user is a member, so a stranger gets a 404.
-  const { data: family } = await supabase
-    .from("families")
-    .select("id, name")
-    .eq("id", familyId)
-    .maybeSingle();
-  if (!family) notFound();
-
-  const [{ data: membersRaw }, { data: token }, { count: peopleCount }] = await Promise.all([
+  // All at once. RLS returns nothing unless the user is a member, so a stranger gets a 404.
+  const [user, { data: family }, { data: membersRaw }, { data: token }, { count: peopleCount }] = await Promise.all([
+    requireUser(`/f/${familyId}`),
+    supabase.from("families").select("id, name").eq("id", familyId).maybeSingle(),
     supabase
       .from("family_members")
       .select("user_id, role, person_id, profiles(display_name)")
@@ -35,6 +29,7 @@ export default async function FamilyPage({ params }: PageProps<"/f/[familyId]">)
     supabase.rpc("get_or_create_invite", { fid: familyId }),
     supabase.from("persons").select("id", { count: "exact", head: true }).eq("family_id", familyId),
   ]);
+  if (!family) notFound();
   const members = (membersRaw ?? []) as unknown as Member[];
   const me = members.find((m) => m.user_id === user.id);
   const isAdmin = me?.role === "owner" || me?.role === "admin";
