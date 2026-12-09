@@ -2,10 +2,10 @@
 
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { getCurrentUser, safeNext } from "@/lib/auth";
 import { isLocale, LOCALE_COOKIE } from "@/i18n/config";
+import { isSupabaseConfigured } from "@/lib/env";
 
 export async function setLocale(locale: string) {
   if (!isLocale(locale)) return;
@@ -15,12 +15,18 @@ export async function setLocale(locale: string) {
     sameSite: "lax",
   });
   // Remember it on the profile too, so notifications come in the right language.
-  const user = await getCurrentUser();
-  if (user) {
-    const supabase = await createClient();
-    await supabase.from("profiles").update({ locale }).eq("id", user.id);
+  // A failure here must not break switching the language on screen.
+  if (!isSupabaseConfigured) return;
+  try {
+    const user = await getCurrentUser();
+    if (user) {
+      const supabase = await createClient();
+      await supabase.from("profiles").update({ locale }).eq("id", user.id);
+    }
+  } catch (error) {
+    console.error("setLocale: could not save locale on profile", error);
   }
-  revalidatePath("/", "layout");
+  // The switcher refreshes the page itself (router.refresh), so no revalidatePath here.
 }
 
 export async function signOut() {
