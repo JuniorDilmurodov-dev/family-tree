@@ -4,6 +4,8 @@ A private family space where younger relatives can see the whole family tree and
 learn about the older generations, and where family memories stay in one place.
 Works on phones and installs like an app. Uzbek, Russian and English.
 
+**Live:** <https://family-tree-lac-seven.vercel.app> (Vercel, deploys from `main`; Supabase project in Frankfurt).
+
 **First time? Follow [SETUP.md](SETUP.md).**
 
 ## What works now (step 1)
