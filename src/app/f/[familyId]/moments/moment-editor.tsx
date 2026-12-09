@@ -27,7 +27,7 @@ type Props = {
   dayFixed?: boolean;
   today: string;
   backHref: string;
-  moment?: { id: string; note: string; personIds: string[]; photos: { mediaId: string; thumb: string | null }[] };
+  moment?: { id: string; title: string; note: string; personIds: string[]; photos: { mediaId: string; thumb: string | null }[] };
 };
 
 /** Run `fn` on every item, at most `limit` at a time (phones choke on 10 big photos at once). */
@@ -50,6 +50,7 @@ export function MomentEditor({ familyId, people, day: initialDay, dayFixed, toda
   const [day, setDay] = useState(initialDay);
   const [dayFromPhoto, setDayFromPhoto] = useState(false);
   const dayTouched = useRef(Boolean(dayFixed || moment));
+  const [title, setTitle] = useState(moment?.title ?? "");
   const [note, setNote] = useState(moment?.note ?? "");
   const [tagged, setTagged] = useState<Set<string>>(() => new Set(moment?.personIds ?? []));
   const [query, setQuery] = useState("");
@@ -180,6 +181,7 @@ export function MomentEditor({ familyId, people, day: initialDay, dayFixed, toda
         familyId,
         momentId: moment?.id,
         day,
+        title,
         note,
         personIds: [...tagged],
         newPhotos,
@@ -201,7 +203,7 @@ export function MomentEditor({ familyId, people, day: initialDay, dayFixed, toda
   }
   const q = query.trim().toLowerCase();
   const shownPeople = q ? people.filter((p) => p.name.toLowerCase().includes(q)) : people;
-  const canSave = !pending && (items.length > 0 || note.trim().length > 0 || Boolean(moment));
+  const canSave = !pending && (items.length > 0 || note.trim().length > 0 || title.trim().length > 0 || Boolean(moment));
 
   return (
     <div className="flex min-h-full flex-col">
@@ -276,7 +278,21 @@ export function MomentEditor({ familyId, people, day: initialDay, dayFixed, toda
           )}
         </section>
 
-        {/* 2. When */}
+        {/* 2. Title (optional) */}
+        <label className="flex flex-col gap-2">
+          <span className="text-lg font-semibold">
+            {t("titleLabel")} <span className="font-normal text-muted">({t("optional")})</span>
+          </span>
+          <input
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            maxLength={120}
+            placeholder={t("titlePlaceholder")}
+            className="field"
+          />
+        </label>
+
+        {/* 3. When */}
         <label className="flex flex-col gap-2">
           <span className="text-lg font-semibold">{t("when")}</span>
           <input
@@ -295,7 +311,7 @@ export function MomentEditor({ familyId, people, day: initialDay, dayFixed, toda
           {dayFromPhoto && <span className="text-sm text-muted">📷 {t("dateFromPhoto")}</span>}
         </label>
 
-        {/* 3. Who was there */}
+        {/* 4. Who was there */}
         <section className="flex flex-col gap-3">
           <h2 className="text-lg font-semibold">
             {t("whoWasThere")}
@@ -340,7 +356,7 @@ export function MomentEditor({ familyId, people, day: initialDay, dayFixed, toda
           </div>
         </section>
 
-        {/* 4. Note (optional) */}
+        {/* 5. Description (optional) */}
         <label className="flex flex-col gap-2">
           <span className="text-lg font-semibold">
             {t("note")} <span className="font-normal text-muted">({t("optional")})</span>
