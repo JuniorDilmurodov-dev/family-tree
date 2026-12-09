@@ -21,7 +21,7 @@
 -- ---------------------------------------------------------------------------
 
 -- How many questions the bank has (their words are in the app's messages,
--- "askQuestions.1" ... "askQuestions.52"). Raise it when adding questions.
+-- `askBank` "1" ... "52"). Raise it when adding questions.
 create or replace function private.bank_size()
 returns smallint
 language sql
