@@ -57,9 +57,16 @@ function draw(img: ImageBitmap | HTMLImageElement, maxSide: number, square: bool
   return canvas;
 }
 
-export async function compressPhoto(file: File): Promise<CompressedPhoto> {
+/**
+ * `maxSide` / `maxBytes` default to portrait sizes; moment photos use a bit
+ * more width (1280 px) with the same byte budget.
+ */
+export async function compressPhoto(
+  file: File,
+  { maxSide = FULL_SIDE, maxBytes = MAX_BYTES }: { maxSide?: number; maxBytes?: number } = {},
+): Promise<CompressedPhoto> {
   const img = await decode(file);
-  const fullCanvas = draw(img, FULL_SIDE, false);
+  const fullCanvas = draw(img, maxSide, false);
   const thumbCanvas = draw(img, THUMB_SIDE, true);
   if ("close" in img) img.close();
 
@@ -71,7 +78,7 @@ export async function compressPhoto(file: File): Promise<CompressedPhoto> {
   let full: Blob | null = null;
   for (const q of [0.82, 0.72, 0.6, 0.5]) {
     full = await toBlob(fullCanvas, mime, q);
-    if (full && full.size <= MAX_BYTES) break;
+    if (full && full.size <= maxBytes) break;
   }
   const thumb = mime === "image/webp" ? probe : await toBlob(thumbCanvas, mime, 0.8);
   if (!full || !thumb) throw new Error("compress failed");

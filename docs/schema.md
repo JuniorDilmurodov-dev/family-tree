@@ -16,6 +16,9 @@ Nobody can add themselves to a family directly: joining happens only through
 | `persons` | People in the tree, living or deceased, with or without an account. Dates have a precision (`day`/`month`/`year`) because for older relatives often only the year is known. |
 | `relationships` | `parent` (a is parent of b) and `spouse` (a and b married). Enough to draw any tree. Composite foreign keys keep both people in the same family. |
 | `media` | Photos, voice, video. Only the storage key and size/dimensions live in the database. |
+| `moments` | Calendar entries: a day (`happened_on`), an optional note, who added it. Only the author or an admin can change it. |
+| `moment_photos` | Photos of a moment, in order (`media` rows, kind `photo`). |
+| `moment_people` | Who was there (persons from the tree). |
 
 ## Functions the app calls
 
@@ -27,6 +30,8 @@ Nobody can add themselves to a family directly: joining happens only through
 | `get_invite(token)` | anyone | Family name, inviter, member count, whether valid. Nothing else. |
 | `accept_invite(token)` | signed in | Joins the family. Safe to call twice. |
 | `claim_person(family, person)` | member | "Which one is me": links your account to a person (null unlinks). A person linked to someone else can't be taken. |
+| `drop_moment_photos(moment, media[])` | author/admin | Removes photos from a moment and returns their storage keys so the app deletes the files. |
+| `delete_moment(moment)` | author/admin | Deletes a moment and its photos; returns the storage keys. |
 | `drop_unused_photo(media)` | member | Deletes a photo's `media` row once no person uses it; returns the storage key so the app deletes the files. |
 
 ## Rules the database enforces
@@ -46,7 +51,6 @@ Pages show photos through short-lived signed links. Voice and video can move to 
 
 All of these hang off `family_id` with the same "members only" policies.
 
-- `moments` (+ `moment_media`, `moment_persons`): calendar entries with date, text, photos, tagged people.
 - `memorials`: tribute text per deceased person, plus `memorial_messages` (relatives' words). Death date and burial place are already on `persons`.
 - `questions`, `answers`: Ask Grandpa. A weekly question, answered by text or voice (`media` kind `voice`, Opus).
 - `events` (+ `event_rsvps`): event planner.

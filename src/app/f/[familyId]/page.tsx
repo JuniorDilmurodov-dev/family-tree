@@ -18,7 +18,7 @@ export default async function FamilyPage({ params }: PageProps<"/f/[familyId]">)
   const supabase = await createClient();
 
   // All at once. RLS returns nothing unless the user is a member, so a stranger gets a 404.
-  const [user, { data: family }, { data: membersRaw }, { data: token }, { count: peopleCount }] = await Promise.all([
+  const [user, { data: family }, { data: membersRaw }, { data: token }, { count: peopleCount }, { count: momentCount }] = await Promise.all([
     requireUser(`/f/${familyId}`),
     supabase.from("families").select("id, name").eq("id", familyId).maybeSingle(),
     supabase
@@ -28,6 +28,7 @@ export default async function FamilyPage({ params }: PageProps<"/f/[familyId]">)
       .order("joined_at"),
     supabase.rpc("get_or_create_invite", { fid: familyId }),
     supabase.from("persons").select("id", { count: "exact", head: true }).eq("family_id", familyId),
+    supabase.from("moments").select("id", { count: "exact", head: true }).eq("family_id", familyId),
   ]);
   if (!family) notFound();
   const members = (membersRaw ?? []) as unknown as Member[];
@@ -37,6 +38,7 @@ export default async function FamilyPage({ params }: PageProps<"/f/[familyId]">)
   const t = await getTranslations("family");
   const th = await getTranslations("home");
   const tt = await getTranslations("tree");
+  const tm = await getTranslations("moments");
 
   return (
     <>
@@ -56,6 +58,17 @@ export default async function FamilyPage({ params }: PageProps<"/f/[familyId]">)
             <span className="text-white/80">{tt("peopleCount", { count: peopleCount ?? 0 })}</span>
           </span>
           <span aria-hidden className="text-2xl">→</span>
+        </Link>
+
+        <Link href={`/f/${family.id}/moments`} className="card flex items-center gap-4 hover:ring-leaf">
+          <span className="grid size-16 shrink-0 place-items-center rounded-2xl bg-leaf-soft text-4xl" aria-hidden>
+            📅
+          </span>
+          <span className="flex flex-1 flex-col">
+            <span className="text-xl font-bold">{tm("openCard")}</span>
+            <span className="text-muted">{momentCount ? tm("count", { count: momentCount }) : tm("openCardText")}</span>
+          </span>
+          <span aria-hidden className="text-2xl text-leaf">→</span>
         </Link>
 
         {me && !me.person_id && (
@@ -99,7 +112,6 @@ export default async function FamilyPage({ params }: PageProps<"/f/[familyId]">)
           <h2 className="mb-3 text-lg font-bold text-muted">{t("soonTitle")}</h2>
           <div className="grid grid-cols-2 gap-3">
             {[
-              ["📅", t("soonCalendar")],
               ["🎂", t("soonBirthdays")],
               ["🎙️", t("soonAskGrandpa")],
               ["🕯️", t("soonMemorial")],
