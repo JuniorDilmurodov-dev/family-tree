@@ -68,10 +68,10 @@
     "resetLink": "Make a new link",
     "resetHint": "The old link will stop working.",
     "soonTitle": "Coming next",
-    "soonTree": "Family tree",
     "soonCalendar": "Moments calendar",
     "soonBirthdays": "Birthdays",
-    "soonAskGrandpa": "Ask Grandpa"
+    "soonAskGrandpa": "Ask Grandpa",
+    "soonMemorial": "Memorial pages"
   },
   "join": {
     "title": "You are invited",
@@ -88,5 +88,181 @@
   "setup": {
     "title": "Almost ready",
     "text": "The app is not connected to Supabase yet. Add the keys from SETUP.md to .env.local (or to Vercel) and restart."
+  },
+  "tree": {
+    "title": "Family tree",
+    "open": "Open the family tree",
+    "peopleCount": "{count, plural, =0 {No one yet} one {# person} other {# people}}",
+    "whoAreYou": "Which one is you in the tree?",
+    "whoAreYouText": "Tap to find yourself, or add yourself.",
+    "back": "Back",
+    "list": "List",
+    "empty": "The tree is empty.",
+    "startTitle": "Let's grow your tree",
+    "startText": "Start with your parents, then brothers, sisters and grandparents. Any relative can add what they know.",
+    "addRelatives": "Add relatives",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "showAll": "Show everyone",
+    "findMe": "Find me",
+    "me": "you",
+    "showFamily": "Their family",
+    "hideFamily": "Hide",
+    "everyone": "Everyone ({count})",
+    "search": "Search by name",
+    "nobodyFound": "Nobody found."
+  },
+  "person": {
+    "gender": "Man or woman",
+    "male": "Man",
+    "female": "Woman",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "patronymic": "Father's name (patronymic)",
+    "patronymicHint": "For example: Karimovich",
+    "nickname": "What the family calls them",
+    "nicknameHint": "For example: Buvi, Dadajon",
+    "birthDate": "Date of birth",
+    "birthPlace": "Place of birth",
+    "occupation": "Work",
+    "occupationHint": "Job, profession or where they worked",
+    "deceased": "Has passed away",
+    "deathDate": "Date of death",
+    "burialPlace": "Resting place",
+    "bio": "About them",
+    "bioHint": "A few words: their story, character, what they loved.",
+    "day": "Day",
+    "month": "Month",
+    "year": "Year",
+    "dateHint": "If you only know the year, that is fine.",
+    "months": {
+      "1": "January",
+      "2": "February",
+      "3": "March",
+      "4": "April",
+      "5": "May",
+      "6": "June",
+      "7": "July",
+      "8": "August",
+      "9": "September",
+      "10": "October",
+      "11": "November",
+      "12": "December"
+    },
+    "photoAdd": "Add photo",
+    "photoChange": "Change photo",
+    "photoRemove": "Remove photo",
+    "moreDetails": "More details",
+    "born": "Born",
+    "died": "Passed away",
+    "age": "Age",
+    "ageAtDeath": "Age at death",
+    "backToTree": "Tree",
+    "edit": "Edit",
+    "inMemory": "In loving memory",
+    "thisIsYou": "This is you",
+    "inApp": "{name} uses the app",
+    "about": "About",
+    "emptyCard": "Nothing written about {name} yet. Tap to add a photo, dates and a short story.",
+    "relatives": "Relatives",
+    "noRelatives": "No relatives added yet.",
+    "addRelative": "Add a relative",
+    "isThisYou": "Are you {name}?",
+    "yesThisIsMe": "Yes, this is me",
+    "treeFromHere": "Show the tree from {name}'s side",
+    "cancel": "Cancel",
+    "editTitle": "Edit: {name}",
+    "save": "Save",
+    "links": "Family links",
+    "linksHint": "Linked by mistake? Remove the link here. Nobody is deleted.",
+    "notMe": "This is not me",
+    "removeLink": "Remove",
+    "removeLinkSure": "Sure?",
+    "delete": "Remove {name} from the tree",
+    "deleteSure": "Yes, remove for everyone",
+    "deleteWarning": "{name} and their photo will be removed from the tree for the whole family."
+  },
+  "relation": {
+    "parent": {
+      "male": "Father",
+      "female": "Mother",
+      "unknown": "Parent"
+    },
+    "spouse": {
+      "male": "Husband",
+      "female": "Wife",
+      "unknown": "Spouse"
+    },
+    "child": {
+      "male": "Son",
+      "female": "Daughter",
+      "unknown": "Child"
+    },
+    "sibling": {
+      "male": "Brother",
+      "female": "Sister",
+      "unknown": "Brother or sister"
+    },
+    "parentPlural": "Parents",
+    "spousePlural": "Husband or wife",
+    "childPlural": "Children",
+    "siblingPlural": "Brothers and sisters"
+  },
+  "add": {
+    "back": "Back",
+    "whoTitle": "Who do you want to add for {name}?",
+    "title": {
+      "parent": {
+        "male": "{name}'s father",
+        "female": "{name}'s mother",
+        "unknown": "{name}'s parent"
+      },
+      "spouse": {
+        "male": "{name}'s husband",
+        "female": "{name}'s wife",
+        "unknown": "{name}'s husband or wife"
+      },
+      "child": {
+        "male": "{name}'s son",
+        "female": "{name}'s daughter",
+        "unknown": "{name}'s child"
+      },
+      "sibling": {
+        "male": "{name}'s brother",
+        "female": "{name}'s sister",
+        "unknown": "{name}'s brother or sister"
+      }
+    },
+    "siblingNeedsParent": "Brothers and sisters are linked through their parents. First add {name}'s father or mother (even just a name).",
+    "hasTwoParents": "{name} already has two parents in the tree.",
+    "save": "Add to the tree",
+    "otherParent": "Who is the other parent?",
+    "otherParentNone": "Someone else / not known",
+    "marriedTo": "Married to {name}",
+    "pickExisting": "Already in the tree? Choose them",
+    "search": "Search by name",
+    "linkThis": "Link {name}"
+  },
+  "me": {
+    "title": "Which one is you?",
+    "text": "Find yourself in the family tree, so relatives know it is you.",
+    "pick": "Tap your name",
+    "search": "Search by name",
+    "yesMe": "Yes, I am {name}",
+    "notInTree": "I am not in the tree yet",
+    "addMe": "Add me to the tree",
+    "later": "Later"
+  },
+  "errors": {
+    "failed": "Something went wrong. Please try again.",
+    "nameRequired": "Please write a first name.",
+    "badDate": "That date does not look right. Check the day, month and year.",
+    "deathBeforeBirth": "The date of death is before the date of birth.",
+    "tooManyParents": "This person already has two parents.",
+    "cycle": "That would make someone their own ancestor. Check who is whose parent.",
+    "needParent": "Add a father or mother first, then brothers and sisters.",
+    "photoFailed": "Could not upload the photo. Try another photo or try again.",
+    "cannotDelete": "Only the person who added them or a family admin can remove them.",
+    "alreadyClaimed": "Another relative already said this is them."
   }
 }

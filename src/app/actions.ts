@@ -66,7 +66,8 @@ export async function joinFamily(_prev: FormState, formData: FormData): Promise<
   const supabase = await createClient();
   const { data, error } = await supabase.rpc("accept_invite", { invite_token: token });
   if (error || !data) return { error: error?.message ?? "failed" };
-  redirect(`/f/${data}`);
+  // New relatives first say which person in the tree they are.
+  redirect(`/f/${data}/me`);
 }
 
 export async function resetInvite(familyId: string): Promise<string | null> {

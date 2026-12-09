@@ -8,9 +8,9 @@ Nothing here costs money.
 1. Go to <https://supabase.com>, sign up (GitHub login is easiest), click **New project**.
    - Name: `family-tree`. Region: **Frankfurt (eu-central-1)** is closest to Uzbekistan.
    - Save the database password somewhere safe (you rarely need it).
-2. Create the tables: open **SQL Editor > New query**, paste the whole file
-   [`supabase/migrations/20261209000000_init.sql`](supabase/migrations/20261209000000_init.sql),
-   click **Run**. You should see "Success. No rows returned".
+2. Create the tables: open **SQL Editor > New query**, paste each file in
+   [`supabase/migrations/`](supabase/migrations/) in order (oldest first), click **Run** after each.
+   You should see "Success. No rows returned".
 3. Copy your keys: **Project Settings > API Keys**.
    - **Project URL** (looks like `https://abcd1234.supabase.co`, also shown under Project Settings > Data API)
    - **Publishable key** (starts with `sb_publishable_`). Do **not** use the secret key in this app.
@@ -71,5 +71,5 @@ its login emails show up at <http://127.0.0.1:54324>.
 
 ## Later steps will need
 
-- **Cloudflare R2** (photos and voice notes; 10 GB free). Not needed yet.
+- **Cloudflare R2** (voice notes and video; 10 GB free). Not needed yet: photos use Supabase Storage, which the database migrations set up.
 - Web push keys for birthday reminders. Not needed yet.

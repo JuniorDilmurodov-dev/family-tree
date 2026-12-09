@@ -68,10 +68,10 @@
     "resetLink": "Yangi havola",
     "resetHint": "Eski havola ishlamay qoladi.",
     "soonTitle": "Tez orada",
-    "soonTree": "Oila daraxti",
     "soonCalendar": "Lahzalar taqvimi",
     "soonBirthdays": "Tugʻilgan kunlar",
-    "soonAskGrandpa": "Bobodan soʻra"
+    "soonAskGrandpa": "Bobodan soʻra",
+    "soonMemorial": "Xotira sahifalari"
   },
   "join": {
     "title": "Sizni taklif qilishmoqda",
@@ -88,5 +88,181 @@
   "setup": {
     "title": "Deyarli tayyor",
     "text": "Ilova hali Supabase'ga ulanmagan. SETUP.md dagi kalitlarni .env.local (yoki Vercel) ga qoʻshing va qayta ishga tushiring."
+  },
+  "tree": {
+    "title": "Oila daraxti",
+    "open": "Oila daraxtini ochish",
+    "peopleCount": "{count, plural, =0 {Hali hech kim yoʻq} other {# kishi}}",
+    "whoAreYou": "Daraxtda qaysi biri sizsiz?",
+    "whoAreYouText": "Oʻzingizni toping yoki qoʻshing.",
+    "back": "Orqaga",
+    "list": "Roʻyxat",
+    "empty": "Daraxt hozircha boʻsh.",
+    "startTitle": "Daraxtingizni oʻstiramiz",
+    "startText": "Ota-onangizdan boshlang, soʻng aka-uka, opa-singil va bobo-buvilarni qoʻshing. Har bir qarindosh bilganini qoʻsha oladi.",
+    "addRelatives": "Qarindosh qoʻshish",
+    "zoomIn": "Yaqinlashtirish",
+    "zoomOut": "Uzoqlashtirish",
+    "showAll": "Hammasini koʻrsatish",
+    "findMe": "Men qayerda",
+    "me": "siz",
+    "showFamily": "Uning oilasi",
+    "hideFamily": "Yashirish",
+    "everyone": "Hammasi ({count})",
+    "search": "Ism boʻyicha qidirish",
+    "nobodyFound": "Hech kim topilmadi."
+  },
+  "person": {
+    "gender": "Erkak yoki ayol",
+    "male": "Erkak",
+    "female": "Ayol",
+    "firstName": "Ismi",
+    "lastName": "Familiyasi",
+    "patronymic": "Otasining ismi",
+    "patronymicHint": "Masalan: Karimovich yoki Karim oʻgʻli",
+    "nickname": "Oilada qanday chaqirishadi",
+    "nicknameHint": "Masalan: Buvi, Dadajon",
+    "birthDate": "Tugʻilgan sanasi",
+    "birthPlace": "Tugʻilgan joyi",
+    "occupation": "Ishi",
+    "occupationHint": "Kasbi yoki qayerda ishlagan",
+    "deceased": "Vafot etgan",
+    "deathDate": "Vafot etgan sanasi",
+    "burialPlace": "Qabri qayerda",
+    "bio": "U haqida",
+    "bioHint": "Bir necha soʻz: hayot yoʻli, feʼl-atvori, nimani yaxshi koʻrardi.",
+    "day": "Kun",
+    "month": "Oy",
+    "year": "Yil",
+    "dateHint": "Faqat yilini bilsangiz ham boʻladi.",
+    "months": {
+      "1": "yanvar",
+      "2": "fevral",
+      "3": "mart",
+      "4": "aprel",
+      "5": "may",
+      "6": "iyun",
+      "7": "iyul",
+      "8": "avgust",
+      "9": "sentabr",
+      "10": "oktabr",
+      "11": "noyabr",
+      "12": "dekabr"
+    },
+    "photoAdd": "Rasm qoʻshish",
+    "photoChange": "Rasmni almashtirish",
+    "photoRemove": "Rasmni olib tashlash",
+    "moreDetails": "Batafsil",
+    "born": "Tugʻilgan",
+    "died": "Vafot etgan",
+    "age": "Yoshi",
+    "ageAtDeath": "Necha yil yashagan",
+    "backToTree": "Daraxt",
+    "edit": "Tahrirlash",
+    "inMemory": "Xotirasi abadiy",
+    "thisIsYou": "Bu siz",
+    "inApp": "{name} ilovadan foydalanadi",
+    "about": "U haqida",
+    "emptyCard": "{name} haqida hali hech narsa yozilmagan. Rasm, sanalar va qisqa hikoya qoʻshish uchun bosing.",
+    "relatives": "Qarindoshlari",
+    "noRelatives": "Hali qarindoshlar qoʻshilmagan.",
+    "addRelative": "Qarindosh qoʻshish",
+    "isThisYou": "Siz {name}misiz?",
+    "yesThisIsMe": "Ha, bu men",
+    "treeFromHere": "Daraxtni {name} tomonidan koʻrsatish",
+    "cancel": "Bekor qilish",
+    "editTitle": "Tahrirlash: {name}",
+    "save": "Saqlash",
+    "links": "Qarindoshlik bogʻlanishlari",
+    "linksHint": "Xato bogʻlandimi? Bogʻlanishni shu yerda olib tashlang. Hech kim oʻchirilmaydi.",
+    "notMe": "Bu men emasman",
+    "removeLink": "Olib tashlash",
+    "removeLinkSure": "Aniqmi?",
+    "delete": "{name}ni daraxtdan oʻchirish",
+    "deleteSure": "Ha, hamma uchun oʻchirish",
+    "deleteWarning": "{name} va uning rasmi butun oila uchun daraxtdan oʻchiriladi."
+  },
+  "relation": {
+    "parent": {
+      "male": "Otasi",
+      "female": "Onasi",
+      "unknown": "Ota-onasi"
+    },
+    "spouse": {
+      "male": "Eri",
+      "female": "Ayoli",
+      "unknown": "Turmush oʻrtogʻi"
+    },
+    "child": {
+      "male": "Oʻgʻli",
+      "female": "Qizi",
+      "unknown": "Farzandi"
+    },
+    "sibling": {
+      "male": "Aka-ukasi",
+      "female": "Opa-singlisi",
+      "unknown": "Aka-uka yoki opa-singil"
+    },
+    "parentPlural": "Ota-onasi",
+    "spousePlural": "Turmush oʻrtogʻi",
+    "childPlural": "Farzandlari",
+    "siblingPlural": "Aka-uka, opa-singillari"
+  },
+  "add": {
+    "back": "Orqaga",
+    "whoTitle": "{name} uchun kimni qoʻshamiz?",
+    "title": {
+      "parent": {
+        "male": "{name}ning otasi",
+        "female": "{name}ning onasi",
+        "unknown": "{name}ning ota-onasi"
+      },
+      "spouse": {
+        "male": "{name}ning eri",
+        "female": "{name}ning ayoli",
+        "unknown": "{name}ning turmush oʻrtogʻi"
+      },
+      "child": {
+        "male": "{name}ning oʻgʻli",
+        "female": "{name}ning qizi",
+        "unknown": "{name}ning farzandi"
+      },
+      "sibling": {
+        "male": "{name}ning aka-ukasi",
+        "female": "{name}ning opa-singlisi",
+        "unknown": "{name}ning aka-ukasi yoki opa-singlisi"
+      }
+    },
+    "siblingNeedsParent": "Aka-uka va opa-singillar ota-ona orqali bogʻlanadi. Avval {name}ning otasi yoki onasini qoʻshing (faqat ismi ham yetarli).",
+    "hasTwoParents": "{name}ning daraxtda allaqachon ota-onasi bor.",
+    "save": "Daraxtga qoʻshish",
+    "otherParent": "Ikkinchi ota-onasi kim?",
+    "otherParentNone": "Boshqa odam / nomaʼlum",
+    "marriedTo": "{name} bilan turmush qurgan",
+    "pickExisting": "Daraxtda bormi? Tanlang",
+    "search": "Ism boʻyicha qidirish",
+    "linkThis": "{name}ni bogʻlash"
+  },
+  "me": {
+    "title": "Qaysi biri sizsiz?",
+    "text": "Oila daraxtidan oʻzingizni toping, qarindoshlar bu siz ekanligingizni bilsin.",
+    "pick": "Ismingizni bosing",
+    "search": "Ism boʻyicha qidirish",
+    "yesMe": "Ha, men {name}man",
+    "notInTree": "Men hali daraxtda yoʻqman",
+    "addMe": "Meni daraxtga qoʻshish",
+    "later": "Keyinroq"
+  },
+  "errors": {
+    "failed": "Xatolik yuz berdi. Qaytadan urinib koʻring.",
+    "nameRequired": "Ismini yozing.",
+    "badDate": "Sana notoʻgʻri koʻrinadi. Kun, oy va yilni tekshiring.",
+    "deathBeforeBirth": "Vafot sanasi tugʻilgan sanadan oldin.",
+    "tooManyParents": "Bu odamning allaqachon ota-onasi bor.",
+    "cycle": "Bunda odam oʻzining ajdodi boʻlib qoladi. Kim kimning ota-onasi ekanini tekshiring.",
+    "needParent": "Avval ota yoki onani, soʻng aka-uka va opa-singillarni qoʻshing.",
+    "photoFailed": "Rasm yuklanmadi. Boshqa rasm tanlang yoki qayta urinib koʻring.",
+    "cannotDelete": "Faqat uni qoʻshgan odam yoki oila admini oʻchira oladi.",
+    "alreadyClaimed": "Boshqa qarindosh bu oʻzi ekanini belgilagan."
   }
 }
