@@ -71,5 +71,5 @@ its login emails show up at <http://127.0.0.1:54324>.
 
 ## Later steps will need
 
-- **Cloudflare R2** (voice notes and video; 10 GB free). Not needed yet: photos use Supabase Storage, which the database migrations set up.
+- **Cloudflare R2** (video; 10 GB free). Not needed yet: photos and voice notes use Supabase Storage, which the database migrations set up.
 - Birthday reminders need nothing extra: the push keys are created automatically (see docs/schema.md, "Reminders").

@@ -21,7 +21,7 @@ export default async function FamilyPage({ params }: PageProps<"/f/[familyId]">)
   const supabase = await createClient();
 
   // All at once. RLS returns nothing unless the user is a member, so a stranger gets a 404.
-  const [user, { data: family }, { data: membersRaw }, { data: token }, { data: peopleRaw }, { count: momentCount }] = await Promise.all([
+  const [user, { data: family }, { data: membersRaw }, { data: token }, { data: peopleRaw }, { count: momentCount }, { data: openRaw }] = await Promise.all([
     requireUser(`/f/${familyId}`),
     supabase.from("families").select("id, name").eq("id", familyId).maybeSingle(),
     supabase
@@ -35,6 +35,13 @@ export default async function FamilyPage({ params }: PageProps<"/f/[familyId]">)
       .select("id, first_name, last_name, is_deceased, birth_date, birth_date_precision, death_date, death_date_precision")
       .eq("family_id", familyId),
     supabase.from("moments").select("id", { count: "exact", head: true }).eq("family_id", familyId),
+    // Questions nobody has answered yet.
+    supabase
+      .from("questions")
+      .select("person_id, answers(id)")
+      .eq("family_id", familyId)
+      .is("skipped_at", null)
+      .is("answers", null),
   ]);
   if (!family) notFound();
   const members = (membersRaw ?? []) as unknown as Member[];
@@ -44,6 +51,9 @@ export default async function FamilyPage({ params }: PageProps<"/f/[familyId]">)
   const peopleCount = people.length;
   const deceasedCount = people.filter((p) => p.is_deceased).length;
   const upcoming = upcomingDays(people, 30).slice(0, 8);
+  const openQuestions = (openRaw ?? []) as { person_id: string }[];
+  const forMe = me?.person_id ? openQuestions.filter((q) => q.person_id === me.person_id).length : 0;
+  const waitingPeople = new Set(openQuestions.map((q) => q.person_id).filter((id) => id !== me?.person_id)).size;
   const locale = await getLocale();
   const dayMonth = (date: string) =>
     new Intl.DateTimeFormat(locale === "uz" ? "uz-Latn" : locale, { day: "numeric", month: "long", timeZone: "UTC" }).format(
@@ -56,6 +66,7 @@ export default async function FamilyPage({ params }: PageProps<"/f/[familyId]">)
   const tm = await getTranslations("moments");
   const tu = await getTranslations("upcoming");
   const tmem = await getTranslations("memorial");
+  const ta = await getTranslations("ask");
 
   return (
     <>
@@ -75,6 +86,25 @@ export default async function FamilyPage({ params }: PageProps<"/f/[familyId]">)
             <span className="text-white/80">{tt("peopleCount", { count: peopleCount })}</span>
           </span>
           <span aria-hidden className="text-2xl">→</span>
+        </Link>
+
+        <Link
+          href={`/f/${family.id}/ask`}
+          className={`card flex items-center gap-4 ${forMe ? "bg-clay text-white ring-clay" : "hover:ring-leaf"}`}
+        >
+          <span
+            className={`grid size-16 shrink-0 place-items-center rounded-2xl text-4xl ${forMe ? "bg-white/15" : "bg-leaf-soft"}`}
+            aria-hidden
+          >
+            🎙️
+          </span>
+          <span className="flex flex-1 flex-col">
+            <span className="text-xl font-bold">{ta("title")}</span>
+            <span className={forMe ? "text-white/90" : "text-muted"}>
+              {forMe ? ta("homeForMe") : waitingPeople ? ta("homeWaiting", { count: waitingPeople }) : ta("homeText")}
+            </span>
+          </span>
+          <span aria-hidden className={`text-2xl ${forMe ? "" : "text-leaf"}`}>→</span>
         </Link>
 
         <section className="card flex flex-col gap-3">
@@ -174,18 +204,6 @@ export default async function FamilyPage({ params }: PageProps<"/f/[familyId]">)
               );
             })}
           </ul>
-        </section>
-
-        <section>
-          <h2 className="mb-3 text-lg font-bold text-muted">{t("soonTitle")}</h2>
-          <div className="grid grid-cols-2 gap-3">
-            {[["🎙️", t("soonAskGrandpa")]].map(([icon, label]) => (
-              <div key={label} className="flex flex-col gap-2 rounded-3xl border-2 border-dashed border-sand p-4 text-muted">
-                <span className="text-3xl" aria-hidden>{icon}</span>
-                <span className="font-semibold">{label}</span>
-              </div>
-            ))}
-          </div>
         </section>
 
         <Link href="/families/new" className="btn-ghost">+ {th("create")}</Link>
