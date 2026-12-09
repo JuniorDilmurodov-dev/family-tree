@@ -5,7 +5,6 @@ import { requireUser } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { signKeys, thumbKey } from "@/lib/moments-data";
 import { dayShort, dayTitle, isDay, today as todayIn } from "@/lib/moments";
-import { PickPhotosButton } from "../pick-photos-button";
 import { Gallery } from "./gallery";
 
 type Row = {
@@ -124,17 +123,9 @@ export default async function MomentDayPage({ params }: PageProps<"/f/[familyId]
         })}
 
         {day <= today && (
-          <>
-            <PickPhotosButton
-              href={`${base}/new?date=${day}`}
-              className={moments.length ? "btn-secondary" : "btn-primary"}
-            >
-              📷 {t("addThisDay")}
-            </PickPhotosButton>
-            <Link href={`${base}/new?date=${day}`} className="btn-ghost -mt-3">
-              ✏️ {t("addWithoutPhotos")}
-            </Link>
-          </>
+          <Link href={`${base}/new?date=${day}`} className={moments.length ? "btn-secondary" : "btn-primary"}>
+            + {t("addThisDay")}
+          </Link>
         )}
 
         {(prev || next) && (

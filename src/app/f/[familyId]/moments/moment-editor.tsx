@@ -10,7 +10,6 @@ import { MAX_PHOTOS } from "@/lib/moments";
 import { PHOTO_BUCKET, thumbKey } from "@/lib/tree/photo-keys";
 import { Spinner } from "@/components/submit-button";
 import { deleteMoment, saveMoment, type NewPhoto } from "./actions";
-import { takePickedFiles } from "./picked-files";
 
 export type TagPerson = { id: string; name: string; initials: string; thumb: string | null; isMe: boolean };
 
@@ -65,7 +64,6 @@ export function MomentEditor({ familyId, people, day: initialDay, dayFixed, toda
   const uploadedKeys = useRef<string[]>([]);
   const saved = useRef(false);
   const mounted = useRef(false);
-  const started = useRef(false);
   // Finished uploads by item id, in the order the photos were picked.
   const order = useRef<string[]>([]);
   const done = useRef(new Map<string, NewPhoto>());
@@ -127,14 +125,8 @@ export function MomentEditor({ familyId, people, day: initialDay, dayFixed, toda
     uploads.current.push(job);
   }
 
-  // Photos picked on the calendar page start uploading at once.
   useEffect(() => {
     mounted.current = true;
-    if (!started.current) {
-      started.current = true;
-      const files = takePickedFiles();
-      if (files.length) queueMicrotask(() => addFiles(files));
-    }
     return () => {
       mounted.current = false;
       // Leaving without saving: delete what was uploaded so it doesn't use space.
@@ -145,7 +137,6 @@ export function MomentEditor({ familyId, people, day: initialDay, dayFixed, toda
         createClient().storage.from(PHOTO_BUCKET).remove(keys);
       }, 0);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   function removeItem(item: Item) {
@@ -230,7 +221,7 @@ export function MomentEditor({ familyId, people, day: initialDay, dayFixed, toda
             }}
           />
           {items.length === 0 ? (
-            <button type="button" onClick={() => fileInput.current?.click()} className="btn-primary min-h-24 text-xl">
+            <button type="button" onClick={() => fileInput.current?.click()} className="btn-secondary min-h-20 border-dashed text-xl">
               <span aria-hidden className="text-3xl">📷</span> {t("pickPhotos")}
             </button>
           ) : (
