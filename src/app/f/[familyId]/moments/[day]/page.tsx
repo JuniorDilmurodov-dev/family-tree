@@ -21,7 +21,7 @@ export default async function MomentDayPage({ params }: PageProps<"/f/[familyId]
   if (!isDay(day)) notFound();
   const supabase = await createClient();
 
-  const [user, { data: family }, { data: rows }, { data: prev }, { data: next }, { data: roles }] = await Promise.all([
+  const [user, { data: family }, { data: rows }, { data: prev }, { data: next }, { data: roles }, { data: dayEvents }] = await Promise.all([
     requireUser(`/f/${familyId}/moments/${day}`),
     supabase.from("families").select("id, name").eq("id", familyId).maybeSingle(),
     supabase
@@ -50,6 +50,7 @@ export default async function MomentDayPage({ params }: PageProps<"/f/[familyId]
       .limit(1)
       .maybeSingle(),
     supabase.from("family_members").select("user_id, role").eq("family_id", familyId),
+    supabase.from("events").select("id, title").eq("family_id", familyId).eq("starts_on", day),
   ]);
   if (!family) notFound();
 
@@ -77,6 +78,14 @@ export default async function MomentDayPage({ params }: PageProps<"/f/[familyId]
 
       <main className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-5 px-4 pt-1 pb-[max(2rem,env(safe-area-inset-bottom))]">
         <h1 className="text-2xl font-bold">{dayTitle(day, locale)}</h1>
+
+        {(dayEvents ?? []).map((e) => (
+          <Link key={e.id} href={`/f/${familyId}/events/${e.id}`} className="card flex items-center gap-3 p-3 hover:ring-leaf">
+            <span className="text-3xl" aria-hidden>🎉</span>
+            <span className="flex-1 text-lg font-semibold">{e.title}</span>
+            <span aria-hidden className="text-2xl text-leaf">›</span>
+          </Link>
+        ))}
 
         {moments.length === 0 && <p className="card text-center text-lg text-muted">{t("nothingThisDay")}</p>}
 
