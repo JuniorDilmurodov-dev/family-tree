@@ -19,6 +19,8 @@ Nobody can add themselves to a family directly: joining happens only through
 | `moments` | Calendar entries: a day (`happened_on`), an optional title and description (`note`), who added it. Only the author or an admin can change it. |
 | `moment_photos` | Photos of a moment, in order (`media` rows, kind `photo`). |
 | `moment_people` | Who was there (persons from the tree). |
+| `memories` | Memories relatives write on the page of someone who passed away. The author edits; the author or an admin deletes. |
+| `push_subscriptions` | One row per phone/computer that turned reminders on. Belongs to a user, not a family (one phone gets the reminders of all the user's families), so RLS is "own rows only" instead of family membership. |
 
 ## Functions the app calls
 
@@ -32,6 +34,10 @@ Nobody can add themselves to a family directly: joining happens only through
 | `claim_person(family, person)` | member | "Which one is me": links your account to a person (null unlinks). A person linked to someone else can't be taken. |
 | `drop_moment_photos(moment, media[])` | author/admin | Removes photos from a moment and returns their storage keys so the app deletes the files. |
 | `delete_moment(moment)` | author/admin | Deletes a moment and its photos; returns the storage keys. |
+| `save_push_subscription(endpoint, p256dh, auth)` | signed in | Saves this device for reminders and sends it a "reminders are on" test message. |
+| `push_public_key()` | anyone | The public push (VAPID) key browsers need to subscribe. |
+| `request_push_setup()` | signed in | Before the very first reminder run there are no push keys: asks the app to make them. |
+| `reminder_job(key)`, `save_vapid_keys(key, …)`, `drop_push_subscriptions(key, …)` | the reminder job | Work only with the one-time key the database just sent to `/api/reminders`. |
 | `drop_unused_photo(media)` | member | Deletes a photo's `media` row once no person uses it; returns the storage key so the app deletes the files. |
 
 ## Rules the database enforces
@@ -47,13 +53,23 @@ Only members of that family can read, upload or delete there. The browser shrink
 (longest side 1000 px, about 100-300 KB), so the free 1 GB lasts for thousands of photos.
 Pages show photos through short-lived signed links. Voice and video can move to Cloudflare R2 later.
 
+## Reminders (birthdays and remembrance days)
+
+- Every hour, on the hour, `pg_cron` runs `private.start_reminder_job()`. It stores a random one-time key
+  (valid 10 minutes) and posts it with `pg_net` to `<app_url>/api/reminders`.
+- The app calls `reminder_job(key)`, which returns what is due and who gets it (with each person's language),
+  then sends the pushes with the `web-push` library and removes devices that are gone (404/410).
+- Due means: from 08:00 to 21:59 Tashkent time, a living person's birthday or the day a person passed away,
+  when that date is known to the day. 29 February counts as 28 February in other years. `private.reminder_log`
+  makes sure each reminder goes out once per day. The person whose birthday it is gets "Happy birthday" instead.
+- The push (VAPID) keys are made by the app on the first run and kept in `private.push_config`, with the app's
+  address. Schema `private` is not exposed through the API. Nothing has to be set in Vercel.
+- To point a database at another address: `update private.push_config set app_url = 'https://…';`
+
 ## Planned tables (later steps)
 
 All of these hang off `family_id` with the same "members only" policies.
 
-- `memorials`: tribute text per deceased person, plus `memorial_messages` (relatives' words). Death date and burial place are already on `persons`.
 - `questions`, `answers`: Ask Grandpa. A weekly question, answered by text or voice (`media` kind `voice`, Opus).
 - `events` (+ `event_rsvps`): event planner.
 - `time_capsules`: content with an `opens_at` date; hidden by policy until then.
-- `push_subscriptions`: web push endpoints per user/device, for birthday and memorial reminders
-  (Supabase cron runs daily and uses the birthday index on `persons`).

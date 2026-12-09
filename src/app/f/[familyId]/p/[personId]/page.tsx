@@ -1,9 +1,16 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
+import { SubmitButton } from "@/components/submit-button";
+import { nextOccurrence, todayInTashkent } from "@/lib/reminders";
+import { createClient } from "@/lib/supabase/server";
 import { loadFamilyTree, photoUrls } from "@/lib/tree/data";
 import { age, birthOrderKey, displayName, formatDate, initials, lifeYears, type Person } from "@/lib/tree/person";
 import { ClaimButton } from "../../claim-button";
+import { addMemory } from "./memory-actions";
+import { MemoryDelete } from "./memory-delete";
+
+type Memory = { id: string; body: string; author: string | null; created_at: string };
 
 export default async function PersonPage({ params }: PageProps<"/f/[familyId]/p/[personId]">) {
   const { familyId, personId } = await params;
@@ -12,6 +19,7 @@ export default async function PersonPage({ params }: PageProps<"/f/[familyId]/p/
   if (!person) notFound();
 
   const t = await getTranslations("person");
+  const tm = await getTranslations("memorial");
   const tr = await getTranslations("relation");
   const locale = await getLocale();
   const g = data.graph;
@@ -29,10 +37,31 @@ export default async function PersonPage({ params }: PageProps<"/f/[familyId]/p/
     { key: "sibling", people: byBirth(g.siblings(personId)) },
   ];
   const relativeIds = groups.flatMap((x) => x.people.map((p) => p.id));
-  const [full, thumbs] = await Promise.all([
+  const supabase = await createClient();
+  const [full, thumbs, { data: memoryRows }] = await Promise.all([
     photoUrls(data, "full", [personId]),
     photoUrls(data, "thumb", relativeIds),
+    person.is_deceased
+      ? supabase
+          .from("memories")
+          .select("id, body, author, created_at")
+          .eq("person_id", personId)
+          .order("created_at", { ascending: false })
+      : Promise.resolve({ data: [] as Memory[] }),
   ]);
+  const memories = (memoryRows ?? []) as Memory[];
+  const authorName = (id: string | null) => data.members.find((m) => m.user_id === id)?.display_name ?? "…";
+
+  // "Birthday in 5 days" / "Remembered every year on 12 March"
+  const today = todayInTashkent();
+  const yearly = person.is_deceased
+    ? person.death_date_precision === "day" ? person.death_date : null
+    : person.birth_date_precision === "day" ? person.birth_date : null;
+  const next = yearly ? nextOccurrence(yearly, today) : null;
+  const dayMonth = (date: string) =>
+    new Intl.DateTimeFormat(locale === "uz" ? "uz-Latn" : locale, { day: "numeric", month: "long", timeZone: "UTC" }).format(
+      new Date(`${date}T00:00:00Z`),
+    );
   const photo = full.get(personId);
 
   const linkedMember = data.members.find((m) => m.person_id === personId);
@@ -93,6 +122,11 @@ export default async function PersonPage({ params }: PageProps<"/f/[familyId]/p/
           {person.is_deceased && (
             <p className="rounded-full bg-sand px-4 py-1.5 text-sm font-semibold text-muted">{t("inMemory")}</p>
           )}
+          {next && !person.is_deceased && next.days <= 30 && (
+            <p className="rounded-full bg-leaf-soft px-4 py-1.5 text-sm font-semibold text-leaf">
+              🎂 {next.days === 0 ? tm("birthdayToday") : tm("birthdayIn", { count: next.days })}
+            </p>
+          )}
           {isMe && <p className="rounded-full bg-leaf px-4 py-1.5 text-sm font-bold text-white">{t("thisIsYou")}</p>}
           {linkedMember && !isMe && (
             <p className="rounded-full bg-leaf-soft px-4 py-1.5 text-sm font-semibold text-leaf">
@@ -118,6 +152,55 @@ export default async function PersonPage({ params }: PageProps<"/f/[familyId]/p/
           <section className="card">
             <h2 className="mb-2 text-lg font-bold">{t("about")}</h2>
             <p className="text-lg leading-relaxed whitespace-pre-line">{person.bio}</p>
+          </section>
+        )}
+
+        {person.is_deceased && (
+          <section className="card flex flex-col gap-4 bg-sand/40">
+            <div className="flex items-start gap-3">
+              <span className="text-3xl" aria-hidden>🕯️</span>
+              <div className="flex flex-col">
+                <h2 className="text-xl font-bold">{tm("memoriesTitle")}</h2>
+                {yearly && next && (
+                  <p className="text-muted">
+                    {next.days === 0 ? tm("rememberToday") : tm("rememberedOn", { date: dayMonth(yearly) })}
+                  </p>
+                )}
+              </div>
+            </div>
+
+            {memories.length === 0 && <p className="text-lg">{tm("memoriesEmpty", { name: person.first_name })}</p>}
+            <ul className="flex flex-col gap-3">
+              {memories.map((m) => (
+                <li key={m.id} className="rounded-2xl bg-white p-4 ring-1 ring-sand">
+                  <p className="text-lg leading-relaxed whitespace-pre-line">{m.body}</p>
+                  <div className="mt-2 flex items-center justify-between gap-2 text-sm text-muted">
+                    <span>
+                      {authorName(m.author)} · {formatDate(m.created_at.slice(0, 10), "day", locale)}
+                    </span>
+                    {(m.author === data.user.id || data.isAdmin) && (
+                      <MemoryDelete familyId={familyId} personId={personId} memoryId={m.id} />
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ul>
+
+            <form action={addMemory.bind(null, familyId, personId)} className="flex flex-col gap-3">
+              <label htmlFor="memory" className="text-lg font-semibold">
+                {tm("addLabel", { name: person.first_name })}
+              </label>
+              <textarea
+                id="memory"
+                name="body"
+                required
+                maxLength={2000}
+                rows={4}
+                placeholder={tm("placeholder")}
+                className="field py-3"
+              />
+              <SubmitButton>{tm("save")}</SubmitButton>
+            </form>
           </section>
         )}
 
