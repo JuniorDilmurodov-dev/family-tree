@@ -1,0 +1,92 @@
+{
+  "common": {
+    "appName": "Oila daraxti",
+    "tagline": "Oilamiz va xotiralarimiz bir joyda",
+    "signOut": "Chiqish",
+    "back": "Orqaga",
+    "language": "Til",
+    "comingSoon": "Tez orada",
+    "somethingWrong": "Xatolik yuz berdi. Qaytadan urinib koʻring."
+  },
+  "landing": {
+    "title": "Oilangizni yaqindan taniying",
+    "subtitle": "Butun oila daraxtini koʻring, bobo-buvilar va qarindoshlar haqida bilib oling, oilaviy xotiralarni birga saqlang.",
+    "start": "Boshlash",
+    "featureTree": "Butun oila daraxti, rasmlar va hikoyalar bilan",
+    "featureMemories": "Oilaviy lahzalar va xotiralar abadiy saqlanadi",
+    "featureBirthdays": "Qarindoshlarning tugʻilgan kunini unutmaysiz",
+    "haveInvite": "Qarindoshingiz taklif havolasini yubordimi? Shunchaki uni oching."
+  },
+  "login": {
+    "title": "Kirish",
+    "subtitle": "Emailingizga kod yuboramiz. Parol kerak emas.",
+    "emailLabel": "Emailingiz",
+    "emailPlaceholder": "name@example.com",
+    "sendCode": "Kod yuborish",
+    "codeSentTo": "{email} manziliga kod yubordik",
+    "codeLabel": "Xatdagi kod",
+    "verify": "Kirish",
+    "changeEmail": "Boshqa email",
+    "resend": "Kodni qayta yuborish",
+    "checkSpam": "Xat kelmadimi? „Spam“ papkasini tekshiring. Xatdagi havolani bosish ham mumkin.",
+    "errorCode": "Kod notoʻgʻri yoki eskirgan. Qaytadan urinib koʻring.",
+    "errorTooMany": "Juda koʻp urinish. Bir daqiqa kuting."
+  },
+  "welcome": {
+    "title": "Oilada sizni qanday chaqirishadi?",
+    "hint": "Bu ismni qarindoshlaringiz koʻradi.",
+    "nameLabel": "Ismingiz",
+    "namePlaceholder": "Masalan: Junior",
+    "save": "Davom etish"
+  },
+  "home": {
+    "title": "Oilalaringiz",
+    "create": "Oila yaratish",
+    "emptyTitle": "Oilangizni boshlang",
+    "emptyText": "Oila sahifasini yarating, soʻng qarindoshlarni havola orqali taklif qiling.",
+    "inviteHint": "Agar qarindoshingiz oilangizni allaqachon yaratgan boʻlsa, undan taklif havolasini soʻrang va uni oching."
+  },
+  "newFamily": {
+    "title": "Oila yaratish",
+    "hint": "Shundan soʻng darhol qarindoshlarni taklif qilishingiz mumkin.",
+    "nameLabel": "Oila nomi",
+    "namePlaceholder": "Masalan: Dilmurodovlar oilasi",
+    "create": "Yaratish"
+  },
+  "family": {
+    "members": "Aʼzolar ({count})",
+    "owner": "Yaratuvchi",
+    "admin": "Admin",
+    "you": "siz",
+    "inviteTitle": "Qarindoshlarni taklif qilish",
+    "inviteText": "Bu havolani qarindoshlaringizga yuboring. Havolasi bor har kim oilaga qoʻshila oladi.",
+    "share": "Ulashish",
+    "copy": "Havolani nusxalash",
+    "copied": "Nusxalandi!",
+    "telegram": "Telegramda yuborish",
+    "shareText": "„{name}“ oilamizga Oila daraxtida qoʻshiling",
+    "resetLink": "Yangi havola",
+    "resetHint": "Eski havola ishlamay qoladi.",
+    "soonTitle": "Tez orada",
+    "soonTree": "Oila daraxti",
+    "soonCalendar": "Lahzalar taqvimi",
+    "soonBirthdays": "Tugʻilgan kunlar",
+    "soonAskGrandpa": "Bobodan soʻra"
+  },
+  "join": {
+    "title": "Sizni taklif qilishmoqda",
+    "invitedBy": "{name} sizni oilaga taklif qilmoqda",
+    "members": "{count} aʼzo",
+    "join": "Oilaga qoʻshilish",
+    "loginToJoin": "Qoʻshilish uchun kiring",
+    "already": "Siz allaqachon shu oiladasiz.",
+    "open": "Oilani ochish",
+    "invalidTitle": "Bu havola ishlamaydi",
+    "invalidText": "U eskirgan yoki oʻchirilgan boʻlishi mumkin. Qarindoshingizdan yangi havola soʻrang.",
+    "goHome": "Bosh sahifaga"
+  },
+  "setup": {
+    "title": "Deyarli tayyor",
+    "text": "Ilova hali Supabase'ga ulanmagan. SETUP.md dagi kalitlarni .env.local (yoki Vercel) ga qoʻshing va qayta ishga tushiring."
+  }
+}

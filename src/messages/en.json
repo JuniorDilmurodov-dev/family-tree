@@ -1,0 +1,92 @@
+{
+  "common": {
+    "appName": "Family Tree",
+    "tagline": "Our family, our memories, in one place",
+    "signOut": "Sign out",
+    "back": "Back",
+    "language": "Language",
+    "comingSoon": "Coming soon",
+    "somethingWrong": "Something went wrong. Please try again."
+  },
+  "landing": {
+    "title": "Know your family",
+    "subtitle": "See your whole family tree, learn about grandparents and relatives, and keep family memories together.",
+    "start": "Get started",
+    "featureTree": "The whole family tree, with photos and stories",
+    "featureMemories": "Family moments and memories, saved forever",
+    "featureBirthdays": "Never forget a relative's birthday",
+    "haveInvite": "Got an invite link from a relative? Just open it."
+  },
+  "login": {
+    "title": "Sign in",
+    "subtitle": "We will email you a code. No password needed.",
+    "emailLabel": "Your email",
+    "emailPlaceholder": "name@example.com",
+    "sendCode": "Send code",
+    "codeSentTo": "We sent a code to {email}",
+    "codeLabel": "Code from the email",
+    "verify": "Sign in",
+    "changeEmail": "Use another email",
+    "resend": "Send the code again",
+    "checkSpam": "No email? Check the Spam folder. You can also tap the link in the email.",
+    "errorCode": "That code is wrong or expired. Please try again.",
+    "errorTooMany": "Too many attempts. Wait a minute and try again."
+  },
+  "welcome": {
+    "title": "What does your family call you?",
+    "hint": "Relatives will see this name.",
+    "nameLabel": "Your name",
+    "namePlaceholder": "For example: Junior",
+    "save": "Continue"
+  },
+  "home": {
+    "title": "Your families",
+    "create": "Create a family",
+    "emptyTitle": "Start your family",
+    "emptyText": "Create your family space, then invite relatives with a link.",
+    "inviteHint": "If a relative already created your family, ask them for the invite link and open it."
+  },
+  "newFamily": {
+    "title": "Create a family",
+    "hint": "You can invite relatives right after.",
+    "nameLabel": "Family name",
+    "namePlaceholder": "For example: The Dilmurodov family",
+    "create": "Create"
+  },
+  "family": {
+    "members": "Members ({count})",
+    "owner": "Creator",
+    "admin": "Admin",
+    "you": "you",
+    "inviteTitle": "Invite relatives",
+    "inviteText": "Send this link to relatives. Anyone with the link can join this family.",
+    "share": "Share",
+    "copy": "Copy link",
+    "copied": "Copied!",
+    "telegram": "Send in Telegram",
+    "shareText": "Join our family “{name}” on Family Tree",
+    "resetLink": "Make a new link",
+    "resetHint": "The old link will stop working.",
+    "soonTitle": "Coming next",
+    "soonTree": "Family tree",
+    "soonCalendar": "Moments calendar",
+    "soonBirthdays": "Birthdays",
+    "soonAskGrandpa": "Ask Grandpa"
+  },
+  "join": {
+    "title": "You are invited",
+    "invitedBy": "{name} invites you to join",
+    "members": "{count, plural, one {# member} other {# members}}",
+    "join": "Join the family",
+    "loginToJoin": "Sign in to join",
+    "already": "You are already in this family.",
+    "open": "Open the family",
+    "invalidTitle": "This link does not work",
+    "invalidText": "It may be old or turned off. Ask your relative for a new link.",
+    "goHome": "Go to home page"
+  },
+  "setup": {
+    "title": "Almost ready",
+    "text": "The app is not connected to Supabase yet. Add the keys from SETUP.md to .env.local (or to Vercel) and restart."
+  }
+}
