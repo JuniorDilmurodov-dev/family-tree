@@ -14,7 +14,7 @@ export function LanguageSwitcher() {
   const [pending, startTransition] = useTransition();
 
   return (
-    <div className="flex rounded-full bg-sand/70 p-1" aria-busy={pending}>
+    <div className="flex rounded-full bg-sand/90 p-1 shadow-sm backdrop-blur" aria-busy={pending}>
       {locales.map((locale) => (
         <button
           key={locale}
