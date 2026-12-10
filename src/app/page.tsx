@@ -64,56 +64,45 @@ export default async function HomePage() {
 
 async function Landing() {
   const t = await getTranslations("landing");
-  const features = (
-    <ul className="card flex flex-col gap-4 text-lg lg:bg-white/90">
-      <li className="flex gap-3"><span aria-hidden>🌳</span>{t("featureTree")}</li>
-      <li className="flex gap-3"><span aria-hidden>📸</span>{t("featureMemories")}</li>
-      <li className="flex gap-3"><span aria-hidden>🎂</span>{t("featureBirthdays")}</li>
-    </ul>
-  );
   return (
-    <>
-      {/* The photo fills the first screen behind everything, header included.
-          Phones: headline on the sky at the top, button over the grass at the
-          bottom, the tree in between; the benefits follow below the photo.
-          lg+: all the text sits on the bright sky on the left. */}
-      <div className="relative isolate flex min-h-svh flex-col">
-        <picture className="absolute inset-0 -z-20">
-          <source media="(min-width: 1024px)" srcSet="/landing/hero-wide.webp" />
-          <img
-            src="/landing/hero-mobile.webp"
-            alt=""
-            width={900}
-            height={855}
-            fetchPriority="high"
-            className="h-full w-full object-cover object-[55%_bottom] lg:object-[right_bottom]"
-          />
-        </picture>
-        {/* Soft cream washes so the text stays readable on the photo. */}
-        <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-[58%] bg-gradient-to-b from-cream via-cream/85 to-transparent lg:hidden" />
-        <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-1/3 bg-gradient-to-t from-cream via-cream/70 to-transparent lg:hidden" />
-        <div aria-hidden className="absolute inset-y-0 left-0 -z-10 hidden w-3/4 bg-gradient-to-r from-cream via-cream/75 to-transparent lg:block" />
-        <AppHeader wide />
-        {!isSupabaseConfigured && (
-          <div className="mx-auto w-full max-w-xl px-4 pt-4"><SetupNotice /></div>
-        )}
-        <section className="mx-auto flex w-full max-w-xl flex-1 flex-col px-4 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] lg:max-w-6xl lg:justify-center lg:px-8 lg:py-10">
-          <div className="flex flex-1 flex-col gap-5 lg:max-w-lg lg:flex-none">
-            <div className="flex flex-col gap-4 text-center lg:text-left">
-              <h1 className="text-3xl font-bold leading-tight text-leaf-dark lg:text-5xl">{t("title")}</h1>
-              <p className="text-lg text-ink">{t("subtitle")}</p>
-            </div>
-            <div className="hidden lg:block">{features}</div>
-            <div className="mt-auto flex flex-col gap-4 lg:mt-0">
-              <Link href="/login" className="btn-primary shadow-lg">{t("start")}</Link>
-              <p className="text-center text-sm text-ink lg:text-left">{t("haveInvite")}</p>
-            </div>
+    // Phones: no photo, a warm cream-to-green background with a small tree.
+    // lg+: the tree photo fills the first screen (behind the header too) and
+    // the text sits on the bright sky on the left.
+    <div className="relative isolate flex min-h-svh flex-col bg-[linear-gradient(to_bottom,var(--color-cream)_0%,var(--color-cream)_30%,#d6e9dd_100%)] lg:bg-none">
+      <picture className="absolute inset-0 -z-20 hidden lg:block">
+        {/* Phones get an empty pixel, so they never download the photo. */}
+        <source media="(max-width: 1023px)" srcSet="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" />
+        <img
+          src="/landing/hero-wide.webp"
+          alt=""
+          width={1600}
+          height={901}
+          fetchPriority="high"
+          className="h-full w-full object-cover object-[right_bottom]"
+        />
+      </picture>
+      {/* Keeps the text readable where the leaves reach into it. */}
+      <div aria-hidden className="absolute inset-y-0 left-0 -z-10 hidden w-3/4 bg-gradient-to-r from-cream via-cream/75 to-transparent lg:block" />
+      <AppHeader wide />
+      {!isSupabaseConfigured && (
+        <div className="mx-auto w-full max-w-xl px-4 pt-4"><SetupNotice /></div>
+      )}
+      <section className="mx-auto flex w-full max-w-xl flex-1 flex-col px-4 pt-6 pb-[max(2rem,env(safe-area-inset-bottom))] lg:max-w-6xl lg:justify-center lg:px-8 lg:py-10">
+        <div className="flex flex-col gap-5 lg:max-w-lg">
+          <div className="flex flex-col items-center gap-4 text-center lg:items-start lg:text-left">
+            <span aria-hidden className="grid size-20 place-items-center rounded-3xl bg-leaf-soft text-5xl shadow-sm ring-1 ring-leaf/10 lg:hidden">🌳</span>
+            <h1 className="text-3xl font-bold leading-tight text-leaf-dark lg:text-5xl">{t("title")}</h1>
+            <p className="text-lg text-ink">{t("subtitle")}</p>
           </div>
-        </section>
-      </div>
-      <div className="mx-auto w-full max-w-xl px-4 pt-6 pb-[max(2rem,env(safe-area-inset-bottom))] lg:hidden">
-        {features}
-      </div>
-    </>
+          <ul className="card flex flex-col gap-4 text-lg lg:bg-white/90">
+            <li className="flex gap-3"><span aria-hidden>🌳</span>{t("featureTree")}</li>
+            <li className="flex gap-3"><span aria-hidden>📸</span>{t("featureMemories")}</li>
+            <li className="flex gap-3"><span aria-hidden>🎂</span>{t("featureBirthdays")}</li>
+          </ul>
+          <Link href="/login" className="btn-primary shadow-sm">{t("start")}</Link>
+          <p className="text-center text-sm text-muted lg:text-left lg:text-ink">{t("haveInvite")}</p>
+        </div>
+      </section>
+    </div>
   );
 }
