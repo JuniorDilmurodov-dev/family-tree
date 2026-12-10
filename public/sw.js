@@ -12,7 +12,7 @@ self.addEventListener("push", (event) => {
     data = { title: event.data.text() };
   }
   event.waitUntil(
-    self.registration.showNotification(data.title || "Oila daraxti", {
+    self.registration.showNotification(data.title || "Oila Daraxti", {
       body: data.body,
       icon: "/icons/icon-192.png",
       badge: "/icons/icon-192.png",

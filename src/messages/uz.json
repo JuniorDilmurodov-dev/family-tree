@@ -1,6 +1,6 @@
 {
   "common": {
-    "appName": "Oila daraxti",
+    "appName": "Oila Daraxti",
     "tagline": "Oilamiz va xotiralarimiz bir joyda",
     "signOut": "Chiqish",
     "back": "Orqaga",
@@ -9,13 +9,13 @@
     "somethingWrong": "Xatolik yuz berdi. Qaytadan urinib koʻring."
   },
   "landing": {
-    "title": "Oilangizni yaqindan taniying",
-    "subtitle": "Butun oila daraxtini koʻring, bobo-buvilar va qarindoshlar haqida bilib oling, oilaviy xotiralarni birga saqlang.",
+    "title": "Oilangiz tarixini kashf eting",
+    "subtitle": "Ajdodlaringizdan boshlangan oilaviy tarixni oʻrganing, yaqinlaringiz va qarindoshlaringiz bilan bogʻlaning. Oilangizga oid qadrli xotiralarni bir joyda saqlang.",
     "start": "Boshlash",
-    "featureTree": "Butun oila daraxti, rasmlar va hikoyalar bilan",
-    "featureMemories": "Oilaviy lahzalar va xotiralar abadiy saqlanadi",
-    "featureBirthdays": "Qarindoshlarning tugʻilgan kunini unutmaysiz",
-    "haveInvite": "Qarindoshingiz taklif havolasini yubordimi? Shunchaki uni oching."
+    "featureTree": "Butun oilangiz shajarasini yarating va avlodlaringiz tarixini oʻrganing.",
+    "featureMemories": "Oilaviy suratlar va unutilmas xotiralarni avlodlar uchun saqlang.",
+    "featureBirthdays": "Yaqinlaringizning tugʻilgan kunlarini esdan chiqarmang.",
+    "haveInvite": "Qarindoshingiz sizga taklif havolasini yubordimi? Havolani ochib, oilaviy shajarangizga qoʻshiling."
   },
   "login": {
     "title": "Kirish",
