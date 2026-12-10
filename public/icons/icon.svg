@@ -1,15 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#2f6b4f"/>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3b8060"/>
+      <stop offset="1" stop-color="#24533d"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <ellipse cx="256" cy="404" rx="120" ry="16" fill="#1d4532" opacity=".45"/>
+  <path d="M224 404 C238 394 240 360 240 300 L238 262 L274 262 L272 300 C272 360 274 394 288 404 Z" fill="#e9dcc6"/>
   <g fill="#fbf7f0">
-    <circle cx="256" cy="190" r="110"/>
-    <circle cx="170" cy="230" r="70"/>
-    <circle cx="342" cy="230" r="70"/>
-    <rect x="236" y="250" width="40" height="150" rx="14"/>
-    <rect x="150" y="392" width="212" height="28" rx="14"/>
+    <circle cx="256" cy="168" r="84"/>
+    <circle cx="176" cy="214" r="66"/>
+    <circle cx="336" cy="214" r="66"/>
+    <circle cx="214" cy="256" r="52"/>
+    <circle cx="298" cy="256" r="52"/>
   </g>
-  <g fill="#2f6b4f">
-    <circle cx="210" cy="190" r="22"/>
-    <circle cx="302" cy="190" r="22"/>
-    <circle cx="256" cy="140" r="22"/>
+  <g fill="#c8703f">
+    <circle cx="256" cy="146" r="20"/>
+    <circle cx="196" cy="214" r="20"/>
+    <circle cx="316" cy="214" r="20"/>
   </g>
 </svg>

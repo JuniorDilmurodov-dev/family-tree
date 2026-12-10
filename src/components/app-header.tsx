@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { signOut } from "@/app/actions";
 import { LanguageSwitcher } from "./language-switcher";
+import { SignOutForm } from "./sign-out-form";
 
 export async function AppHeader({ wide = false }: { wide?: boolean } = {}) {
   const t = await getTranslations("common");
@@ -29,11 +29,5 @@ export function Page({ children }: { children: React.ReactNode }) {
 
 export async function SignOutButton() {
   const t = await getTranslations("common");
-  return (
-    <form action={signOut} className="mt-auto pt-6 text-center">
-      <button type="submit" className="min-h-11 px-4 text-sm font-medium text-muted underline hover:text-ink">
-        {t("signOut")}
-      </button>
-    </form>
-  );
+  return <SignOutForm label={t("signOut")} />;
 }
