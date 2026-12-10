@@ -65,14 +65,15 @@ export default async function HomePage() {
 async function Landing() {
   const t = await getTranslations("landing");
   return (
-    <>
+    // Phones: text, then the tree, then the rest. lg+: the photo fills the
+    // whole first screen (behind the header too) and the text sits on the
+    // bright sky on the left.
+    <div className="relative isolate flex flex-1 flex-col lg:min-h-svh">
       <AppHeader wide />
       {!isSupabaseConfigured && (
         <div className="mx-auto w-full max-w-xl px-4 pt-4"><SetupNotice /></div>
       )}
-      {/* Phones: text, then the tree, then the rest. lg+: the photo fills the
-          section and everything sits on the bright sky on the left. */}
-      <section className="relative isolate [--hero-mask:linear-gradient(to_bottom,transparent,#000_22%)] lg:[--hero-mask:none] flex flex-col lg:min-h-[min(80svh,760px)] lg:justify-center">
+      <section className="relative flex flex-1 flex-col lg:static lg:justify-center lg:py-10">
         <picture className="order-2 mt-2 block lg:absolute lg:inset-0 lg:-z-10 lg:mt-0">
           <source media="(min-width: 1024px)" srcSet="/landing/hero-wide.webp" />
           <img
@@ -81,30 +82,29 @@ async function Landing() {
             width={900}
             height={855}
             fetchPriority="high"
-            className="block h-auto w-full lg:h-full lg:object-cover lg:object-right"
-            style={{ maskImage: "var(--hero-mask)" }}
+            className="block h-auto w-full [mask-image:linear-gradient(to_bottom,transparent,#000_22%,#000_80%,transparent)] lg:h-full lg:object-cover lg:object-[right_bottom] lg:[mask-image:none]"
           />
         </picture>
         {/* Keeps the text readable where the leaves reach into it on narrower desktops. */}
-        <div aria-hidden className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-cream via-cream/70 to-transparent lg:block lg:w-3/4" />
-        <div className="order-1 mx-auto w-full max-w-xl px-4 pt-6 lg:max-w-6xl lg:px-8">
+        <div aria-hidden className="absolute inset-y-0 left-0 -z-10 hidden w-3/4 bg-gradient-to-r from-cream via-cream/75 to-transparent lg:block" />
+        <div className="order-1 mx-auto w-full max-w-xl px-4 pt-6 lg:max-w-6xl lg:px-8 lg:pt-0">
           <div className="flex flex-col gap-4 text-center lg:max-w-lg lg:text-left">
             <h1 className="text-3xl font-bold leading-tight text-leaf-dark lg:text-5xl">{t("title")}</h1>
             <p className="text-lg text-ink">{t("subtitle")}</p>
           </div>
         </div>
-        <div className="order-3 mx-auto w-full max-w-xl px-4 pt-2 pb-[max(2rem,env(safe-area-inset-bottom))] lg:max-w-6xl lg:px-8 lg:pt-6">
+        <div className="order-3 mx-auto w-full max-w-xl px-4 pb-[max(2rem,env(safe-area-inset-bottom))] lg:mt-0 lg:max-w-6xl lg:px-8 lg:pt-6 lg:pb-0">
           <div className="flex flex-col gap-5 lg:max-w-lg">
-          <ul className="card flex flex-col gap-4 text-lg lg:bg-white/85 lg:backdrop-blur-sm">
-            <li className="flex gap-3"><span aria-hidden>🌳</span>{t("featureTree")}</li>
-            <li className="flex gap-3"><span aria-hidden>📸</span>{t("featureMemories")}</li>
-            <li className="flex gap-3"><span aria-hidden>🎂</span>{t("featureBirthdays")}</li>
-          </ul>
-          <Link href="/login" className="btn-primary">{t("start")}</Link>
-          <p className="text-center text-sm text-muted lg:text-ink">{t("haveInvite")}</p>
+            <ul className="card flex flex-col gap-4 text-lg lg:bg-white/90">
+              <li className="flex gap-3"><span aria-hidden>🌳</span>{t("featureTree")}</li>
+              <li className="flex gap-3"><span aria-hidden>📸</span>{t("featureMemories")}</li>
+              <li className="flex gap-3"><span aria-hidden>🎂</span>{t("featureBirthdays")}</li>
+            </ul>
+            <Link href="/login" className="btn-primary">{t("start")}</Link>
+            <p className="text-center text-sm text-muted lg:text-left lg:text-ink">{t("haveInvite")}</p>
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }
