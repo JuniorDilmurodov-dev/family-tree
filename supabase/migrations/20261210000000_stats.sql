@@ -7,7 +7,7 @@
 --                           browser), area, phone/computer, where they came from.
 --                           Only the site owner sees it, through site_stats().
 --
--- The site owner is the very first account created on the site.
+-- The site owner is whoever signs in with an email listed in private.site_owners.
 -- Counters, not a log: one row per person per day per section, so it stays tiny.
 --
 -- Safe to run more than once.
@@ -56,6 +56,13 @@ create table if not exists private.site_visits (
 -- 2. Who is the site owner
 -- ---------------------------------------------------------------------------
 
+-- Emails of the people who see whole-site statistics. Kept only in the
+-- database, not in this public repository. Add one in the SQL Editor:
+--   insert into private.site_owners (email) values ('you@example.com') on conflict do nothing;
+create table if not exists private.site_owners (
+  email text primary key check (email = lower(email))
+);
+
 create or replace function public.is_site_owner()
 returns boolean
 language sql
@@ -63,8 +70,11 @@ stable
 security definer
 set search_path = ''
 as $$
-  select (select auth.uid()) is not null
-     and (select auth.uid()) = (select id from auth.users order by created_at limit 1);
+  select exists (
+    select 1 from auth.users u
+    join private.site_owners o on o.email = lower(u.email)
+    where u.id = (select auth.uid())
+  );
 $$;
 
 grant execute on function public.is_site_owner() to authenticated;

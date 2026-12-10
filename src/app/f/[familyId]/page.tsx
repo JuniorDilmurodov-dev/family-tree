@@ -38,6 +38,7 @@ export default async function FamilyPage({ params }: PageProps<"/f/[familyId]">)
     { data: onThisDayRaw },
     { data: nextEvent },
     { data: capsulesRaw },
+    { data: siteOwner },
   ] = await Promise.all([
     requireUser(`/f/${familyId}`),
     supabase.from("families").select("id, name").eq("id", familyId).maybeSingle(),
@@ -70,6 +71,7 @@ export default async function FamilyPage({ params }: PageProps<"/f/[familyId]">)
       .limit(1)
       .maybeSingle(),
     supabase.rpc("family_capsules", { fid: familyId }),
+    supabase.rpc("is_site_owner"),
   ]);
   if (!family) notFound();
   const members = (membersRaw ?? []) as unknown as Member[];
@@ -332,7 +334,7 @@ export default async function FamilyPage({ params }: PageProps<"/f/[familyId]">)
           </Link>
         )}
 
-        {isAdmin && (
+        {(isAdmin || siteOwner === true) && (
           <Link href={`/f/${family.id}/stats`} className="card flex items-center gap-4 hover:ring-leaf">
             <span className="grid size-16 shrink-0 place-items-center rounded-2xl bg-leaf-soft text-4xl" aria-hidden>
               📊
