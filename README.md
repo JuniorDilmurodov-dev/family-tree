@@ -11,14 +11,12 @@ Uzbek, Russian and English.
 
 ## Promo video
 
-https://github.com/juniordilmurodov-dev/family-tree/raw/main/docs/readme/promo-uz.mp4
-
 <p align="center">
   <a href="docs/readme/promo-uz.mp4">
-    <img src="docs/readme/promo-poster.jpg" width="260" alt="Oila Daraxti promo video (40 seconds, Uzbek). Tap to play.">
+    <img src="docs/readme/promo-preview.gif" width="270" alt="Oila Daraxti promo video (40 seconds, Uzbek)">
   </a>
   <br>
-  <sub>40 seconds, in Uzbek. If the player above does not show, tap the picture.</sub>
+  <sub>40 seconds, in Uzbek. The preview is silent: open <a href="docs/readme/promo-uz.mp4">promo-uz.mp4</a> for the version with music.</sub>
 </p>
 
 ## What it does
