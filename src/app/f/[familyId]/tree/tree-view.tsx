@@ -4,6 +4,8 @@ import { memo, useCallback, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import {
+  Background,
+  BackgroundVariant,
   ReactFlow,
   ReactFlowProvider,
   ViewportPortal,
@@ -139,6 +141,9 @@ function Tree({ familyId, people, rels, meId, highlightId, rootId, focusId }: Pr
         nodes={nodes}
         edges={[]}
         nodeTypes={nodeTypes}
+        // The site has no dark theme, so keep the canvas light even when the
+        // phone is in dark mode (otherwise React Flow paints it near-black).
+        forceColorMode="light"
         onInit={onInit}
         onNodeClick={(_, node) => router.push(`/f/${familyId}/p/${node.id}`)}
         nodesDraggable={false}
@@ -152,6 +157,8 @@ function Tree({ familyId, people, rels, meId, highlightId, rootId, focusId }: Pr
           [Infinity, height + 2000],
         ]}
       >
+        {/* Warm cream "paper" with a faint dot grid, like the landing page. */}
+        <Background variant={BackgroundVariant.Dots} gap={24} size={1.6} color="#e2d6c3" bgColor="#fbf7f0" />
         <ViewportPortal>
           <svg className="pointer-events-none absolute top-0 left-0 overflow-visible" width="1" height="1" aria-hidden>
             {lines.map((l, i) => (
