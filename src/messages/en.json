@@ -9,13 +9,13 @@
     "somethingWrong": "Something went wrong. Please try again."
   },
   "landing": {
-    "title": "Know your family",
-    "subtitle": "See your whole family tree, learn about grandparents and relatives, and keep family memories together.",
+    "title": "Discover your family's story",
+    "subtitle": "Explore your family history back to your ancestors, and stay connected with loved ones and relatives. Keep your precious family memories in one place.",
     "start": "Get started",
-    "featureTree": "The whole family tree, with photos and stories",
-    "featureMemories": "Family moments and memories, saved forever",
-    "featureBirthdays": "Never forget a relative's birthday",
-    "haveInvite": "Got an invite link from a relative? Just open it."
+    "featureTree": "Build your whole family tree and learn the story of your generations.",
+    "featureMemories": "Save family photos and unforgettable memories for generations to come.",
+    "featureBirthdays": "Never forget your loved ones' birthdays.",
+    "haveInvite": "Did a relative send you an invite link? Open it to join your family tree."
   },
   "login": {
     "title": "Sign in",

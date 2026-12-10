@@ -75,7 +75,7 @@ async function Landing() {
           <p className="text-lg text-muted">{t("subtitle")}</p>
         </section>
         <ul className="card flex flex-col gap-4 text-lg">
-          <li className="flex gap-3"><span aria-hidden>👨‍👩‍👧‍👦</span>{t("featureTree")}</li>
+          <li className="flex gap-3"><span aria-hidden>🌳</span>{t("featureTree")}</li>
           <li className="flex gap-3"><span aria-hidden>📸</span>{t("featureMemories")}</li>
           <li className="flex gap-3"><span aria-hidden>🎂</span>{t("featureBirthdays")}</li>
         </ul>
