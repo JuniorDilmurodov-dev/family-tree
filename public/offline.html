@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2f6b4f">
+<title>Oila Daraxti</title>
+<style>
+  :root { --cream:#fbf7f0; --ink:#2b2620; --muted:#6f655a; --leaf:#2f6b4f; --leaf-dark:#24533d; --sand:#efe6d8; }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; background:var(--cream); color:var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding: max(2rem, env(safe-area-inset-top)) 1.25rem max(2rem, env(safe-area-inset-bottom)); }
+  main { width:100%; max-width:26rem; display:flex; flex-direction:column; align-items:center; gap:1rem; text-align:center; }
+  img { width:88px; height:88px; border-radius:22px; box-shadow:0 8px 24px rgba(36,83,61,.2); }
+  h1 { font-size:1.6rem; margin:.5rem 0 0; }
+  p { margin:0; color:var(--muted); font-size:1.1rem; line-height:1.5; }
+  .btn { display:flex; align-items:center; justify-content:center; width:100%; min-height:3.5rem; border-radius:1rem;
+    font-size:1.15rem; font-weight:600; text-decoration:none; border:0; cursor:pointer; font-family:inherit; }
+  .primary { background:var(--leaf); color:#fff; }
+  .primary:active { background:var(--leaf-dark); }
+  .secondary { background:#fff; color:var(--ink); box-shadow: inset 0 0 0 1px var(--sand); }
+  #saved { width:100%; display:none; flex-direction:column; gap:.6rem; margin-top:.5rem; }
+  #saved h2 { font-size:1rem; color:var(--muted); font-weight:600; margin:0 0 .2rem; }
+</style>
+</head>
+<body>
+<main>
+  <img src="/icons/icon.svg" alt="">
+  <h1 id="title">Internet yoʻq</h1>
+  <p id="text">Bu sahifa hali bu telefonda saqlanmagan. Oldin ochgan sahifalaringiz internetsiz ham ochiladi.</p>
+  <button class="btn primary" id="retry" type="button" onclick="location.reload()">Qayta urinish</button>
+  <div id="saved"><h2 id="savedTitle">Telefonda saqlangan</h2></div>
+</main>
+<script>
+(function () {
+  var words = {
+    uz: { title: "Internet yoʻq", text: "Bu sahifa hali bu telefonda saqlanmagan. Oldin ochgan sahifalaringiz internetsiz ham ochiladi.", retry: "Qayta urinish", saved: "Telefonda saqlangan",
+      home: "Bosh sahifa", tree: "Oila daraxti", people: "Oila aʼzolari roʻyxati", memorial: "Xotira", moments: "Oilaviy lahzalar", ask: "Bobodan soʻrang", history: "Oila tarixi", events: "Oilaviy yigʻilishlar", capsules: "Vaqt kapsulasi" },
+    ru: { title: "Нет интернета", text: "Эта страница ещё не сохранена на телефоне. Страницы, которые вы уже открывали, работают и без интернета.", retry: "Попробовать снова", saved: "Сохранено на телефоне",
+      home: "Главная", tree: "Семейное древо", people: "Список родных", memorial: "Светлая память", moments: "Семейные моменты", ask: "Спроси дедушку", history: "История семьи", events: "Семейные встречи", capsules: "Капсулы времени" },
+    en: { title: "No internet", text: "This page isn't saved on this phone yet. Pages you opened before still work without internet.", retry: "Try again", saved: "Saved on this phone",
+      home: "Home", tree: "Family tree", people: "Family list", memorial: "In memory", moments: "Family moments", ask: "Ask Grandpa", history: "Family history", events: "Family gatherings", capsules: "Time capsules" }
+  };
+  var m = document.cookie.match(/(?:^|; )NEXT_LOCALE=(uz|ru|en)/);
+  var lang = m ? m[1] : "uz";
+  var w = words[lang];
+  document.documentElement.lang = lang;
+  document.getElementById("title").textContent = w.title;
+  document.getElementById("text").textContent = w.text;
+  document.getElementById("retry").textContent = w.retry;
+  document.getElementById("savedTitle").textContent = w.saved;
+
+  // Come back by itself when the internet returns.
+  window.addEventListener("online", function () { location.reload(); });
+
+  // Buttons for the main family pages that are saved on this phone.
+  if (!("caches" in window)) return;
+  var order = ["home", "tree", "people", "memorial", "moments", "ask", "history", "events", "capsules"];
+  caches.open("ft-pages").then(function (cache) { return cache.keys(); }).then(function (keys) {
+    var found = {};
+    keys.forEach(function (req) {
+      var mm = new URL(req.url).pathname.match(/^\/f\/[^/]+(?:\/([a-z]+))?\/?$/);
+      if (!mm) return;
+      var section = mm[1] || "home";
+      if (w[section] && !found[section]) found[section] = req.url;
+    });
+    var box = document.getElementById("saved");
+    var any = false;
+    order.forEach(function (s) {
+      if (!found[s]) return;
+      var a = document.createElement("a");
+      a.className = "btn secondary";
+      a.href = found[s];
+      a.textContent = w[s];
+      box.appendChild(a);
+      any = true;
+    });
+    if (any) box.style.display = "flex";
+  }).catch(function () {});
+})();
+</script>
+</body>
+</html>

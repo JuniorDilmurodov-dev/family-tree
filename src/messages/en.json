@@ -725,5 +725,19 @@
     "spaceHint": "Supabase free plan: 1 GB for files, 500 MB for the database.",
     "open": "Statistics",
     "openText": "Who comes in and what they look at"
+  },
+  "install": {
+    "title": "Put the app on your phone",
+    "text": "It opens in one tap from your home screen, like any other app. Pages you opened before work without internet too.",
+    "button": "Install the app",
+    "step1": "In Safari, tap <icon></icon> <b>Share</b>. On newer iPhones, tap <b>•••</b> at the bottom first.",
+    "step2": "Scroll down and choose <icon></icon> <b>Add to Home Screen</b>.",
+    "step3": "Tap <b>Add</b> at the top. The app appears on your home screen.",
+    "notNow": "Not now",
+    "doneTitle": "The app is installed",
+    "doneText": "Open it from your phone’s home screen from now on."
+  },
+  "offline": {
+    "banner": "No internet. Showing saved pages; adding new things needs internet."
   }
 }

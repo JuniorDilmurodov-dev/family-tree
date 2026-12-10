@@ -3,7 +3,9 @@ import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { AppHeader, Page, SignOutButton } from "@/components/app-header";
 import { requireUser } from "@/lib/auth";
+import { InstallCard } from "@/components/install-card";
 import { PushCard } from "@/components/push-card";
+import { SaveFamilyForOffline } from "@/components/service-worker";
 import { upcomingDays } from "@/lib/reminders";
 import type { CapsuleMeta } from "@/lib/capsules";
 import { daysBetween, shortTime } from "@/lib/events";
@@ -285,6 +287,7 @@ export default async function FamilyPage({ params }: PageProps<"/f/[familyId]">)
           </ul>
         </section>
 
+        <InstallCard />
         <PushCard />
 
         <Link href={`/f/${family.id}/moments`} className="card flex items-center gap-4 hover:ring-leaf">
@@ -375,6 +378,7 @@ export default async function FamilyPage({ params }: PageProps<"/f/[familyId]">)
         </section>
 
         <Link href="/families/new" className="btn-ghost">+ {th("create")}</Link>
+        <SaveFamilyForOffline familyId={family.id} />
         <SignOutButton />
       </Page>
     </>

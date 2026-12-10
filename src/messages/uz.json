@@ -725,5 +725,19 @@
     "spaceHint": "Supabase bepul tarifi: fayllar uchun 1 GB, baza uchun 500 MB.",
     "open": "Statistika",
     "openText": "Kim kiradi va nimani koʻradi"
+  },
+  "install": {
+    "title": "Ilovani telefonga oʻrnating",
+    "text": "Bosh ekrandan bir bosishda ochiladi, oddiy ilova kabi. Oldin ochgan sahifalar internetsiz ham ishlaydi.",
+    "button": "Ilovani oʻrnatish",
+    "step1": "Safari’da <icon></icon> <b>Share</b> (<b>Поделиться</b>) tugmasini bosing. Yangi iPhone’larda avval pastdagi <b>•••</b> ni bosing.",
+    "step2": "Pastga suring va <icon></icon> <b>Add to Home Screen</b> (<b>На экран «Домой»</b>) ni tanlang.",
+    "step3": "Yuqoridagi <b>Add</b> (<b>Добавить</b>) ni bosing. Ilova bosh ekranda paydo boʻladi.",
+    "notNow": "Hozir emas",
+    "doneTitle": "Ilova oʻrnatildi",
+    "doneText": "Endi uni telefoningizning bosh ekranidan oching."
+  },
+  "offline": {
+    "banner": "Internet yoʻq. Saqlangan sahifalar koʻrsatilmoqda; yangi narsa qoʻshish uchun internet kerak."
   }
 }
