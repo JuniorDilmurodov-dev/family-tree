@@ -3,10 +3,10 @@ import { getTranslations } from "next-intl/server";
 import { signOut } from "@/app/actions";
 import { LanguageSwitcher } from "./language-switcher";
 
-export async function AppHeader() {
+export async function AppHeader({ wide = false }: { wide?: boolean } = {}) {
   const t = await getTranslations("common");
   return (
-    <header className="mx-auto flex w-full max-w-xl items-center justify-between gap-3 px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-2">
+    <header className={`mx-auto flex w-full max-w-xl ${wide ? "lg:max-w-6xl lg:px-8" : ""} items-center justify-between gap-3 px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-2`}>
       <Link href="/" className="flex items-center gap-2 font-bold text-leaf">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/icons/icon.svg" alt="" width={32} height={32} className="rounded-lg" />
