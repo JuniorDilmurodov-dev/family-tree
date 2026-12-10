@@ -73,7 +73,7 @@ async function Landing() {
       {/* Phones: text, then the tree, then the rest. lg+: the photo fills the
           section and everything sits on the bright sky on the left. */}
       <section className="relative isolate [--hero-mask:linear-gradient(to_bottom,transparent,#000_22%)] lg:[--hero-mask:none] flex flex-col lg:min-h-[min(80svh,760px)] lg:justify-center">
-        <picture className="order-2 -mt-6 block lg:absolute lg:inset-0 lg:-z-10 lg:mt-0">
+        <picture className="order-2 mt-2 block lg:absolute lg:inset-0 lg:-z-10 lg:mt-0">
           <source media="(min-width: 1024px)" srcSet="/landing/hero-wide.webp" />
           <img
             src="/landing/hero-mobile.webp"
