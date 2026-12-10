@@ -39,6 +39,7 @@ Uzbek, Russian and English.
   chosen date in the future.
 - **Invite by link.** Share one link in Telegram. Only family members can see
   the family.
+- **Statistics.** Family admins see who visits and which parts they open.
 - **For all ages.** Big buttons, plain words, email sign-in with a 6-digit
   code, no passwords.
 
