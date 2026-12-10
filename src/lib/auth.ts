@@ -7,6 +7,8 @@ export type CurrentUser = {
   id: string;
   email: string | null;
   displayName: string | null;
+  /** Name from Google (or another provider), to prefill the name step. */
+  providerName: string | null;
 };
 
 /**
@@ -30,8 +32,16 @@ export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
     id: claims.sub,
     email: typeof claims.email === "string" ? claims.email : null,
     displayName: profile?.display_name ?? null,
+    providerName: providerName(claims.user_metadata),
   };
 });
+
+function providerName(meta: unknown): string | null {
+  if (!meta || typeof meta !== "object") return null;
+  const m = meta as Record<string, unknown>;
+  const name = m.full_name ?? m.name;
+  return typeof name === "string" && name.trim() ? name.trim().slice(0, 80) : null;
+}
 
 /**
  * Use at the top of a page that needs a signed-in user with a name.

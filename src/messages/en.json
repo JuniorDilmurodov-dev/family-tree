@@ -19,7 +19,7 @@
   },
   "login": {
     "title": "Sign in",
-    "subtitle": "We will email you a code. No password needed.",
+    "subtitle": "Sign in with Google, or we will email you a code. No password needed.",
     "emailLabel": "Your email",
     "emailPlaceholder": "name@example.com",
     "sendCode": "Send code",
@@ -30,7 +30,10 @@
     "resend": "Send the code again",
     "checkSpam": "No email? Check the Spam folder. You can also tap the link in the email.",
     "errorCode": "That code is wrong or expired. Please try again.",
-    "errorTooMany": "Too many attempts. Wait a minute and try again."
+    "errorTooMany": "Too many attempts. Wait a minute and try again.",
+    "google": "Continue with Google",
+    "or": "or with email",
+    "errorLink": "Could not sign in. Please try again."
   },
   "welcome": {
     "title": "What does your family call you?",

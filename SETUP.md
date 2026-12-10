@@ -42,6 +42,30 @@ and is meant for testing. Before inviting relatives, connect a free email servic
    sender e.g. `noreply@yourdomain.com`, sender name `Oila daraxti`.
 3. Then raise the email limit under **Authentication > Rate Limits** (e.g. 100 per hour).
 
+### Sign in with Google (optional, about 10 minutes)
+
+The Google button only works once both sides know each other. Until then it shows an error,
+and the email code keeps working.
+
+1. In Supabase: **Authentication > Sign In / Providers > Google**. Copy the **Callback URL**
+   shown there (`https://<project-ref>.supabase.co/auth/v1/callback`).
+2. In <https://console.cloud.google.com>: create a project (e.g. "Oila daraxti").
+   - **Google Auth Platform > Branding**: app name, support email, and your Vercel address as
+     the home page. **Audience**: External, then **Publish app** (otherwise only test users
+     can sign in). Scopes: leave the defaults (email, profile, openid).
+   - **Clients > Create client**: type **Web application**.
+     Authorized JavaScript origins: `https://YOUR-APP.vercel.app` and `http://localhost:3000`.
+     Authorized redirect URIs: the Supabase Callback URL from step 1.
+   - Copy the **Client ID** and **Client secret**.
+3. Back in Supabase (Google provider): turn it on, paste the Client ID and secret, **Save**.
+
+Google's account picker will say "to continue to <project-ref>.supabase.co". Showing your own
+domain there needs Supabase's paid custom domain, so we leave it.
+
+Locally: set `google.enabled` to `true` in `supabase/config.jsonc` and export
+`SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_ID` / `SUPABASE_AUTH_EXTERNAL_GOOGLE_SECRET` before
+`npx supabase start` (add `http://127.0.0.1:54321/auth/v1/callback` as a redirect URI in Google).
+
 ## 3. Vercel (hosting)
 
 1. Go to <https://vercel.com>, sign up with GitHub, click **Add New > Project**, pick `family-tree`.

@@ -7,7 +7,8 @@ import { isSupabaseConfigured } from "@/lib/env";
 import { LoginForm } from "./login-form";
 
 export default async function LoginPage({ searchParams }: PageProps<"/login">) {
-  const next = safeNext((await searchParams).next);
+  const params = await searchParams;
+  const next = safeNext(params.next);
   if (isSupabaseConfigured && (await getCurrentUser())) redirect(next);
 
   const t = await getTranslations("login");
@@ -20,7 +21,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
           <h1 className="text-3xl font-bold">{t("title")}</h1>
           <p className="mt-1 text-lg text-muted">{t("subtitle")}</p>
         </div>
-        <LoginForm next={next} />
+        <LoginForm next={next} failed={params.error !== undefined} />
       </Page>
     </>
   );

@@ -19,7 +19,7 @@
   },
   "login": {
     "title": "Kirish",
-    "subtitle": "Emailingizga kod yuboramiz. Parol kerak emas.",
+    "subtitle": "Google orqali kiring yoki emailingizga kod yuboramiz. Parol kerak emas.",
     "emailLabel": "Emailingiz",
     "emailPlaceholder": "name@example.com",
     "sendCode": "Kod yuborish",
@@ -30,7 +30,10 @@
     "resend": "Kodni qayta yuborish",
     "checkSpam": "Xat kelmadimi? „Spam“ papkasini tekshiring. Xatdagi havolani bosish ham mumkin.",
     "errorCode": "Kod notoʻgʻri yoki eskirgan. Qaytadan urinib koʻring.",
-    "errorTooMany": "Juda koʻp urinish. Bir daqiqa kuting."
+    "errorTooMany": "Juda koʻp urinish. Bir daqiqa kuting.",
+    "google": "Google orqali kirish",
+    "or": "yoki email orqali",
+    "errorLink": "Kirib boʻlmadi. Iltimos, qaytadan urinib koʻring."
   },
   "welcome": {
     "title": "Oilada sizni qanday chaqirishadi?",

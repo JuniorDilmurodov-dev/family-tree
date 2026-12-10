@@ -18,7 +18,7 @@ export default async function WelcomePage({ searchParams }: PageProps<"/welcome"
           <h1 className="text-3xl font-bold">{t("title")}</h1>
           <p className="mt-1 text-lg text-muted">{t("hint")}</p>
         </div>
-        <NameForm next={next} initial={user.displayName ?? ""} />
+        <NameForm next={next} initial={user.displayName ?? user.providerName ?? ""} />
         <SignOutButton />
       </Page>
     </>

@@ -384,6 +384,14 @@
     // `discord`, `facebook`, `github`, `gitlab`, `google`, `keycloak`, `linkedin_oidc`, `notion`, `twitch`,
     // `twitter`, `x`, `slack_oidc`, `spotify`, `workos`, `zoom`.
     "external": {
+      // Sign in with Google. Locally: set enabled to true and put the client id and
+      // secret in SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_ID / _SECRET (see SETUP.md).
+      "google": {
+        "enabled": false,
+        "client_id": "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_ID)",
+        "secret": "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_SECRET)",
+        "skip_nonce_check": true
+      },
       "apple": {
         "enabled": false,
         "client_id": "",
